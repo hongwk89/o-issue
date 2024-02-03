@@ -1,0 +1,108 @@
+body {
+  background: #00d656;
+}
+.settingInfoPage {
+  padding-top: 10%;
+}
+.settingInfoPage .logo {
+  width: 30%;
+  margin: 0 auto;
+  text-align: center;
+  margin-bottom: 5%;
+}
+.settingInfoPage .logo img {
+  width: 100%;
+}
+.settingInfoPage .content {
+  background: #fff;
+  border-radius: 3rem;
+  padding: 10%;
+  color: #000;
+  text-align: center;
+}
+.settingInfoPage .content .title h2 {
+  font-family: "GmarketSans";
+  font-weight: bold;
+  font-size: 2.5rem;
+}
+.settingInfoPage .content .title h2 img {
+  width: 1.5rem;
+}
+.settingInfoPage .content .title p {
+  font-size: 1.5rem;
+  color: #00d656;
+}
+.settingInfoPage .content .settingName {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 3rem;
+  padding: 2rem 0;
+}
+.settingInfoPage .content .settingName > div {
+  width: 6.5rem;
+  height: 6rem;
+}
+.settingInfoPage .content .settingName .inputBox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 1rem;
+  border: 1px solid #000;
+}
+.settingInfoPage .content .settingName .inputBox > input {
+  font-size: 4.5rem;
+  font-weight: bold;
+  text-align: center;
+  width: 100%;
+  border: 0;
+  background: none;
+  margin-top: 0.3rem;
+}
+.settingInfoPage .content .settingName .emoji {
+  position: relative;
+  height: 18rem;
+}
+.settingInfoPage .content .settingName .emoji .mySwiper {
+  height: 100%;
+}
+.settingInfoPage .content .settingName .emoji .mySwiper .swiper-slide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font-size: 5rem;
+}
+.settingInfoPage .content .settingName .emoji::before {
+  content: "";
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3rem;
+  z-index: 10;
+  background: linear-gradient(to bottom, #fff, transparent);
+}
+.settingInfoPage .content .settingName .emoji::after {
+  content: "";
+  display: block;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3rem;
+  z-index: 10;
+  background: linear-gradient(to top, #fff, transparent);
+}
+.settingInfoPage .content .btn {
+  text-align: center;
+}
+.settingInfoPage .content .btn button {
+  padding: 2rem 6rem;
+  border-radius: 3rem;
+  font-size: 1.7rem;
+  color: #fff;
+  background: #00d656;
+}

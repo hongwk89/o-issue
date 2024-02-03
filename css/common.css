@@ -1,6 +1,17 @@
 @import "reset.css";
 @import "footer.css";
 
+@font-face {
+  font-family: "GmarketSans";
+  src: url("../fonts/GmarketSansBold.woff");
+  font-weight: bold;
+}
+@font-face {
+  font-family: "GmarketSans";
+  src: url("../fonts/GmarketSansMedium.woff");
+  font-weight: normal;
+}
+
 html {
   font-size: 10px;
   font-family: "Pretendard Variable", Pretendard;
@@ -8,32 +19,4 @@ html {
 body {
   padding: 10% 5%;
   background: #f3fff3;
-}
-
-.loginPage {
-  padding-top: 10%;
-}
-.loginPage .logo {
-  width: 30%;
-  margin: 0 auto;
-  text-align: center;
-  margin-bottom: 5%;
-}
-.loginPage .logo img {
-  width: 100%;
-}
-.loginPage .loginForm {
-  background: #00d656;
-  border-radius: 3rem;
-  padding: 10% 5%;
-  color: #fff;
-  text-align: center;
-}
-.loginPage .loginForm h1 {
-  font-size: 2.5rem;
-  font-weight: bold;
-  margin-bottom: 2rem;
-}
-.loginPage .loginForm p {
-  font-size: 1.5rem;
 }

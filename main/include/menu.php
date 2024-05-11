@@ -84,7 +84,7 @@ $data = [
     });
 
     const show_past_oi = () => {
-        document.querySelector('#menu_content .main').style.display = 'none';
-        document.querySelector('#menu_content .past_oi').style.display = 'block';
+        $('#menu_content .main').hide();
+        $('#menu_content .past_oi').show();
     }
 </script>

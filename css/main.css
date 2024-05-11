@@ -11,6 +11,11 @@
   justify-content: space-between;
   padding: 2.5rem 2rem;
 }
+.main nav.on {
+  position: fixed;
+  top: 0;
+  width: 100%;
+}
 .main nav > div {
   display: flex;
   gap: 1rem;

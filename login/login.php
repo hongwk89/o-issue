@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <?php include 'include/head.php'?>
-    <link rel='stylesheet' href='css/login.css'>
+    <?php include $_SERVER['DOCUMENT_ROOT'].'/include/head.php'?>
+    <link rel='stylesheet' href='/css/login.css'>
     <title>OI login</title>
 </head>
 <body>
     <div class="loginPage">
         <div class="logo">
-            <img src="images/logo.png" alt="로고"/>
+            <img src="/images/logo.png" alt="로고"/>
         </div>
         <div class="content">
             <div class="loginNotice">
@@ -23,15 +23,15 @@
             </div>
             <div class="loginButtons">
                 <button type="button" class="googleLogin">
-                    <img src="images/google_icon.png" alt="구글 아이콘"/>
+                    <img src="/images/google_icon.png" alt="구글 아이콘"/>
                     <span>구글 아이디로 로그인</span>
                 </button>
                 <button type="button" class="naverLogin">
-                    <img src="images/kakao_icon.png" alt="구글 아이콘"/>
+                    <img src="/images/kakao_icon.png" alt="구글 아이콘"/>
                     <span>카카오 아이디로 로그인</span>
                 </button>
                 <button type="button" class="kakaoLogin">
-                    <img src="images/naver_icon.png" alt="구글 아이콘"/>
+                    <img src="/images/naver_icon.png" alt="구글 아이콘"/>
                     <span>네이버 아이디로 로그인</span>
                 </button>
             </div>

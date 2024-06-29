@@ -16,10 +16,11 @@ ini_set( "display_errors", 1 );
         <nav>
             <div>
                 <a href="/"><img src="/images/logo.png" alt="oi"/></a>
-                <span>00:00:00</span>
+                <span id="leftTime">00:00:00</span>
+                <span id="past_text">지난 오이</span>
             </div>
             <div>
-                <span>0000년 00월 00일</span>
+                <span id="today"><?php echo date('Y')?>년 <?php echo date('m')?>월 <?php echo date('d')?>일</span>
                 <div class="menu" onclick="toggleMenu(this)">
                     <span></span>
                     <span></span>

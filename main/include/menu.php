@@ -43,8 +43,8 @@ $data = [
         </div>
         <div class="bottom">
             <div>
-                <img src="/images/pig.png" alt=""/>
-                <span><strong>홍원기(남)</strong><img src="/images/setting.png" alt="설정"/></span>
+                <img src="/assets/images/pig.png" alt=""/>
+                <span><strong>홍원기(남)</strong><img src="/assets/images/setting.png" alt="설정"/></span>
                 <p>보유한 오이 0,000 oi<br/>
                 배급 오이 3 oi <span>(유통기한 00:00:00)</span></p>
             </div>
@@ -88,7 +88,7 @@ $data = [
                     <div class="swiper-slide">
                         <span class="<?php echo ($day_yoil == '일' ? 'sunday' : '') ?>"><?php echo $day; ?>(<?php echo $day_yoil; ?>)</span>
                         <?php if($val['favorite']){?>
-                            <img src="/images/favorite.png" alt="별"/>
+                            <img src="/assets/images/favorite.png" alt="별"/>
                         <?php }?>
                         <p><?php echo $val['title']; ?></p>
                     </div>
@@ -165,7 +165,7 @@ $data = [
             swiperSlide.append(daySpan);
 
             if(item.favorite){
-                swiperSlide.append('<img src="/images/favorite.png" alt="별"/>');
+                swiperSlide.append('<img src="/assets/images/favorite.png" alt="별"/>');
             }
 
             swiperSlide.append(`<p>${item.title}</p>`);

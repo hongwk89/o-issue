@@ -6,16 +6,16 @@ ini_set( "display_errors", 1 );
 <html lang="en">
 <head>
     <?php include $_SERVER['DOCUMENT_ROOT'].'/include/head.php'?>
-    <link rel='stylesheet' href='/css/main.css'>
+    <link rel='stylesheet' href='/assets/css/main.css'>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
-    <script src='/js/main.js'></script>
+    <script src='/assets/js/main.js'></script>
     <title>OI</title>
 </head>
 <body>
     <div class="main">
         <nav>
             <div>
-                <a href="/"><img src="/images/logo.png" alt="oi"/></a>
+                <a href="/"><img src="/assets/images/logo.png" alt="oi"/></a>
                 <span id="leftTime">00:00:00</span>
                 <span id="past_text">지난 오이</span>
             </div>
@@ -33,21 +33,21 @@ ini_set( "display_errors", 1 );
                 <p>오늘의 이슈</p>
                 <h3>오늘의 이슈는<br/>
                 대박칠 수 있을까?</h3>
-                <img src="/images/image.png" alt=""/>
+                <img src="/assets/images/image.png" alt=""/>
             </div> 
             <div class="select">
                 <div class="ox" style="display:none">
                     <input type="radio" name="ox_select" id="o_select"/>
                     <label for="o_select">
                         <span>
-                            <img src="/images/o_icon.png" alt="o"/>
+                            <img src="/assets/images/o_icon.png" alt="o"/>
                             <span>응</span>
                         </span>
                     </label>
                     <input type="radio" name="ox_select" id="x_select"/>
                     <label for="x_select">
                         <span>
-                            <img src="/images/x_icon.png" alt="x"/>
+                            <img src="/assets/images/x_icon.png" alt="x"/>
                             <span>아니</span>
                         </span>
                     </label>
@@ -74,15 +74,15 @@ ini_set( "display_errors", 1 );
         </div>
         <div class="bottom">
             <button type="button" class="reply">
-                <img src="/images/reply.png" alt="답글"/>
+                <img src="/assets/images/reply.png" alt="답글"/>
                 <span>0,000,000</span>
             </button>
             <div class="btns">
                 <button type="button">
-                    <img src="/images/share.png" alt="공유하기"/>
+                    <img src="/assets/images/share.png" alt="공유하기"/>
                 </button>
                 <button type="button">
-                    <img src="/images/favorite_off.png" alt="공유하기"/>
+                    <img src="/assets/images/favorite_off.png" alt="공유하기"/>
                 </button>
             </div>
         </div>

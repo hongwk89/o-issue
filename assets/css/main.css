@@ -32,7 +32,8 @@
   color: var(--main-color);
   font-size: 1.2rem;
 }
-.main nav > div > span#past_text {
+.main nav > div > span#past_text,
+.main nav > div > span#basket_text {
   display: none;
 }
 .main nav > div .menu {
@@ -248,10 +249,17 @@
   font-weight: normal;
   font-size: 1.2rem;
 }
-#menu_content .past_oi {
+#menu_content .menu_pop_wrap {
   display: none;
   height: 100%;
   overflow: hidden;
+}
+#menu_content .oi_basket .oi_basket_icon {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+#menu_content .oi_basket .oi_basket_icon img {
+  height: 9rem;
 }
 #menu_content .past_oi .past_oi_date {
   position: relative;
@@ -327,13 +335,13 @@
   font-size: 3.5rem;
   color: #000;
 }
-#menu_content .past_oi .past_oi_list {
+#menu_content .menu_pop_wrap .oi_list {
   position: relative;
-  height: calc(100% - 10rem);
+  height: calc(100% - 12rem);
   overflow: hidden;
 }
-#menu_content .past_oi .past_oi_list::before,
-#menu_content .past_oi .past_oi_list::after {
+#menu_content .menu_pop_wrap .oi_list::before,
+#menu_content .menu_pop_wrap .oi_list::after {
   content: "";
   display: block;
   position: absolute;
@@ -342,35 +350,35 @@
   height: 5rem;
   z-index: 5;
 }
-#menu_content .past_oi .past_oi_list::before {
+#menu_content .menu_pop_wrap .oi_list::before {
   top: 0;
   background: linear-gradient(to bottom, #fff, transparent);
 }
-#menu_content .past_oi .past_oi_list::after {
+#menu_content .menu_pop_wrap .oi_list::after {
   bottom: 0;
   background: linear-gradient(to top, #fff, transparent);
 }
-#menu_content .past_oi .past_oi_list .swiper-slide {
+#menu_content .menu_pop_wrap .oi_list .swiper-slide {
   display: flex;
   align-items: center;
 }
-#menu_content .past_oi .past_oi_list .swiper-slide span {
+#menu_content .menu_pop_wrap .oi_list .swiper-slide span {
   display: block;
   width: 6rem;
   font-size: 1.5rem;
   font-weight: 700;
   color: #00d656;
 }
-#menu_content .past_oi .past_oi_list .swiper-slide span.sunday {
+#menu_content .menu_pop_wrap .oi_list .swiper-slide span.sunday {
   color: #ffb700;
 }
-#menu_content .past_oi .past_oi_list .swiper-slide img {
+#menu_content .menu_pop_wrap .oi_list .swiper-slide img {
   width: 1.6rem;
   margin-right: 0.5rem;
 }
-#menu_content .past_oi .past_oi_list .swiper-slide p {
+#menu_content .menu_pop_wrap .oi_list .swiper-slide p {
   font-size: 1.5rem;
 }
-#menu_content .past_oi .past_oi_list .swiper-slide img + p {
+#menu_content .menu_pop_wrap .oi_list .swiper-slide img + p {
   font-weight: 700;
 }

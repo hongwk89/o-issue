@@ -1,5 +1,6 @@
 function toggleMenu(_this) {
   const past_oi = $("#menu_content .past_oi").is(":visible");
+  const basket_oi = $("#menu_content .oi_basket").is(":visible");
 
   if (past_oi) {
     $("#menu_content").removeClass("detail");
@@ -8,6 +9,16 @@ function toggleMenu(_this) {
     $("#today").show();
     $("#leftTime").show();
     $("#past_text").hide();
+    return;
+  }
+
+  if (basket_oi) {
+    $("#menu_content").removeClass("detail");
+    $("#menu_content .main").show();
+    $("#menu_content .oi_basket").hide();
+    $("#today").show();
+    $("#leftTime").show();
+    $("#basket_text").hide();
     return;
   }
 
@@ -31,6 +42,15 @@ const show_past_oi = () => {
   $("#past_text").show();
   $("#menu_content .main").hide();
   $("#menu_content .past_oi").show();
+};
+
+const show_oi_basket = () => {
+  $("#menu_content").addClass("detail");
+  $("#today").hide();
+  $("#leftTime").hide();
+  $("#basket_text").show();
+  $("#menu_content .main").hide();
+  $("#menu_content .oi_basket").show();
 };
 
 $(document).ready(function () {

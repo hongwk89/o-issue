@@ -37,7 +37,7 @@ $data = [
 
 <div class="oi_basket menu_pop_wrap">
     <div class="oi_basket_icon">
-        <img src="/assets/images/oi_basket.png" alt="오이바구니"/>
+        <img src="/assets/dist/images/oi_basket.png" alt="오이바구니"/>
     </div>
     <div class="oi_basket_list oi_list">
         <div class="swiper-wrapper">
@@ -48,7 +48,7 @@ $data = [
                 <div class="swiper-slide">
                     <span class="<?php echo ($day_yoil == '일' ? 'sunday' : '') ?>"><?php echo $day; ?>(<?php echo $day_yoil; ?>)</span>
                     <?php if($val['favorite']){?>
-                        <img src="/assets/images/favorite.png" alt="별"/>
+                        <img src="/assets/dist/images/favorite.png" alt="별"/>
                     <?php }?>
                     <p><?php echo $val['title']; ?></p>
                 </div>

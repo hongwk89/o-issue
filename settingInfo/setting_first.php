@@ -9,13 +9,13 @@ ini_set( "display_errors", 1 );
 <head>
     <?php include $_SERVER['DOCUMENT_ROOT'].'/include/head.php'?>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
-    <link rel='stylesheet' href='/assets/css/settingInfo.css'>
+    <link rel='stylesheet' href='/assets/dist/css/settingInfo.css'>
     <title>OI login</title>
 </head>
 <body>
     <div class="settingInfoPage">
         <div class="logo">
-            <img src="/assets/images/logo2.png" alt="로고"/>
+            <img src="/assets/dist/images/logo2.png" alt="로고"/>
         </div>
         <div class="content">
             <div class="title">

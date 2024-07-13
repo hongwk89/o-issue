@@ -20,9 +20,7 @@ module.exports = {
     devtool: process.env.NODE_ENV === 'production' ? 'source-map' : 'inline-source-map',
     output: {
         path: Path.join(opts.rootDir, 'dist'),
-        pathinfo: opts.devBuild,
-        filename: 'js/[name].js',
-        chunkFilename: 'js/[name].js',
+        filename: '[name].js?v=[chunkhash]',
     },
     performance: { hints: false },
     optimization: {

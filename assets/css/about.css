@@ -1,0 +1,13 @@
+.aboutOi .swiper-slide {
+    display: flex;
+    height: 100vh;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.aboutOi .swiper-slide .image {
+    width: 17.5rem;
+}
+.aboutOi .swiper-slide .image img {
+    width: 100%;
+}

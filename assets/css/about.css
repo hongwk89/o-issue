@@ -11,3 +11,8 @@
 .aboutOi .swiper-slide .image img {
     width: 100%;
 }
+.aboutOi .swiper-slide .text {
+    text-align: center;
+}
+.aboutOi .swiper-slide .text h3 {
+}

@@ -101,7 +101,7 @@ $data = [
                 if(direction == 'left' && prevText - activeText < 0){
                     year_Swiper.slideNext();
                 }
-                if(direction == 'right' && prevText + activeText > 12){
+                if(direction == 'right' && prevText - activeText > 0){
                     year_Swiper.slidePrev();
                 }
 

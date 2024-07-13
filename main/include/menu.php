@@ -1,8 +1,8 @@
 <div id="menu_content">
     <div class="main">
         <div class="top">
-            <button type="button" onclick="show_past_oi()">지난 오이 보기</button>
-            <button type="button" onclick="show_oi_basket()">담아놓은 오이</button>
+            <button type="button" class="show_past_oi">지난 오이 보기</button>
+            <button type="button" class="show_oi_basket">담아놓은 오이</button>
         </div>
         <div class="bottom">
             <div>

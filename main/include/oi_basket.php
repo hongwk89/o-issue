@@ -60,7 +60,7 @@ $data = [
 <script>
     new Swiper(".oi_basket_list", {
         direction: "vertical",
-        slidesPerView:10,
+        slidesPerView:15,
         loop:true,
     });
 </script>

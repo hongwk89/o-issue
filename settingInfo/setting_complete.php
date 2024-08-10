@@ -27,8 +27,8 @@ ini_set( "display_errors", 1 );
                 (유통기한 00:00:00)</p>
             </div>
             <div class="btn two">
-                <a href="/settingInfo/setting_complete.php">오이?</a>
-                <a href="/settingInfo/setting_complete.php">고마워요!</a>
+                <a href="/about">오이?</a>
+                <a href="/guide">고마워요!</a>
             </div>
         </div>
     </div>

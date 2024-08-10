@@ -112,7 +112,7 @@ $data = [
 
     const past_oi_list = new Swiper(".past_oi_list", {
         direction: "vertical",
-        slidesPerView:10,
+        slidesPerView:15,
         loop:true,
     });
 

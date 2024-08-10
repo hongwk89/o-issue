@@ -14,7 +14,7 @@ const opts = {
 module.exports = {
     entry: {
         'js/app': './src/js/app.js',
-        'main': './src/js/main.js',
+        'js/main': './src/js/main.js',
     },
     mode: process.env.NODE_ENV === 'production' ? 'production' : 'development',
     devtool: process.env.NODE_ENV === 'production' ? 'source-map' : 'inline-source-map',

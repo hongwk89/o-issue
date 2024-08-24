@@ -133,23 +133,23 @@ $(document).ready(function () {
                 const startNum = $(el).text();
                 const endNum = $(el).data('num');
                 
-                countNumber(el,startNum,endNum)
+                countNumber($(el),startNum,endNum)
             });
 
             // progress바
             const el = '.result .progress_bar .fill';
             const num = $(el).data('num');
 
-            countNumber(el,50,num)
+            countNumber($(el),50,num)
             return;
         }
 
         if($(this).parent().hasClass('multiple')){ // 사지선다
             const ctx = document.getElementById('pieChart');
-            let first_val = 30;
-            let second_val = 50;
-            let third_val = 40;
-            let fourth_val = 15;
+            let first_val = 300;
+            let second_val = 500;
+            let third_val = 400;
+            let fourth_val = 150;
             const val_arr = [first_val,second_val,third_val,fourth_val]
 
             setResultVal(val_arr);
@@ -179,7 +179,7 @@ $(document).ready(function () {
 });
 
 function countNumber(el,startNum,endNum){
-    $(el).prop('Counter',startNum).animate({
+    el.prop('Counter',startNum).animate({
         Counter: endNum
     }, {
         duration: 2000, // svg 라인 애니메이션 시간 - 탭 fadein 시간
@@ -213,7 +213,7 @@ function setResultVal (val_arr){
     const total_val = val_arr.reduce((acc,cur) => acc+cur,0);
 
     $('.four_options ul li').each((idx,el) => {
-        $(el).find('.percent').text(Math.round(val_arr[idx]/total_val*100)+'%');
-        $(el).find('.count').text(val_arr[idx])
+        countNumber($(el).find('.percent'),0,Math.round(val_arr[idx]/total_val*100))
+        countNumber($(el).find('.count'),0,val_arr[idx])
     })
 }

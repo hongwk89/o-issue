@@ -251,6 +251,9 @@
 .main #content .result .four_options ul li:nth-child(4) .name::before{
     background-color: #54C2FF;
 }
+.main #content .result .four_options ul li .percent::after{
+    content:'%';
+}
 .main #content .result .four_options ul li .count{
     font-weight:normal;
 }

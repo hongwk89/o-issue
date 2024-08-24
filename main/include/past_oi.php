@@ -1,6 +1,8 @@
 <?php
 $yoil = ['일','월','화','수','목','금','토'];
-$month_data = [['year' => '2024','month' => [6,5,4,3,2,1]],['year' => '2023', 'month' => [12,11,10,9,8,7,6,5,4,3,2,1]]];
+$month = [12,11,10,9,8,7,6,5,4,3,2,1];
+$year_data = [2024,2023,2022];
+$today_month = (int)date('m');
 $data = [
     ['day' => '2024-05-01', 'title' => '오늘의 이슈는 대박칠 수 있을까?', 'favorite' => 0],
     ['day' => '2024-05-02', 'title' => '오늘의 이슈는 대박칠 수 있을까?', 'favorite' => 0],
@@ -38,21 +40,19 @@ $data = [
 <div class="past_oi menu_pop_wrap">
     <div class="past_oi_year past_oi_date" dir="rtl">
         <div class="swiper-wrapper">
-            <?php foreach($month_data as $key => $val){?>
+            <?php foreach($year_data as $key => $val){?>
                 <div class="swiper-slide">
-                    <span><?php echo $val['year']?>년</span>
+                    <span><?php echo $val?>년</span>
                 </div>
             <?php }?>
         </div>
     </div>
     <div class="past_oi_month past_oi_date" dir="rtl">
         <div class="swiper-wrapper">
-            <?php foreach($month_data as $val){?>
-                <?php foreach($val['month'] as $val2){?>
-                    <div class="swiper-slide">
-                        <span><?php echo $val2?></span>
-                    </div>
-                <?php }?>
+            <?php foreach($month as $key => $val){?>
+                <div class="swiper-slide">
+                    <span><?php echo $val?></span>
+                </div>
             <?php }?>
         </div>
     </div>
@@ -86,11 +86,16 @@ $data = [
         }
     });
     
-    new Swiper(".past_oi_month", {
+    const past_oi_month = new Swiper(".past_oi_month", {
         direction:'horizontal',
         slidesPerView:3,
         centeredSlides: true,
         on:{
+            slidesUpdated: function(){
+                const move_num = 12 - <?php echo $today_month?>;
+
+                this.slideTo(4)
+            },
             slideChange: function() {
                 const prevSlide = this.slides[this.previousIndex];
                 const prevText = parseInt(prevSlide.querySelector('span').textContent);

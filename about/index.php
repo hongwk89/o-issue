@@ -48,7 +48,7 @@
     </div>
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <script>
-        var swiper = new Swiper(".aboutOi", {
+        let swiper = new Swiper(".aboutOi", {
             pagination: {
                 el: ".swiper-pagination",
             },

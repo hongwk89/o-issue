@@ -4,7 +4,7 @@ ini_set( "display_errors", 1 );
 // phpinfo();
 //                             exit;
 
-$name = $_GET['name'];
+$name = $_POST['name'];
 $length = mb_strlen($name);
 ?>
 <!DOCTYPE html>
@@ -23,21 +23,16 @@ $length = mb_strlen($name);
         </div>
         <div class="content">
             <div class="title">
-                <?php if(isset($_GET['changeInfo'])){ ?>
-                    <h2>정보 변경</h2>
-                <?php }else{ ?>
-                    <h2>준실명 설정 <img src="/assets/dist/images/info.png" alt=""></h2>
-                <?php } ?>
+                <h2>준실명 설정 <img src="/assets/dist/images/info.png" alt=""></h2>
                 <p>이모지로 숨기고 싶은 글자를 설정해주세요.</p>
             </div>
-            <div class="settingName <?php echo 'len4' ?>">
+            <div class="settingName <?php echo 'len'.$length ?>">
                 <?php 
-                // mb_substr($name,$i,1,'UTF-8')
-                for($i = 0; $i < 4; $i++){?>
+                for($i = 0; $i < $length; $i++){?>
                     <div class="inputArea">
                         <input type="radio" name="name" />
                         <div class="inputBox">
-                            <input type="text" value="홍" readonly>
+                            <input type="text" value="<?php echo mb_substr($name,$i,1,'UTF-8')?>" readonly>
                         </div>
                     </div>
                 <?php }?>
@@ -46,37 +41,56 @@ $length = mb_strlen($name);
                 <?php if(isset($_GET['changeInfo'])){ ?>
                     <a class="cancel" href="#" onclick="history.back(); return false;">취소</a>
                 <?php } ?>
-                <a href="/settingInfo/setting_second.php">다음</a>
+                <button onclick="next_page()">다음</button>
             </div>
         </div>
     </div>
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <script>
-        var swiper = new Swiper(".mySwiper", {
-        direction: "vertical",
-        slidesPerView:3,
-        centeredSlides: true,
-        loop:true
-        });
+        let swiper;
+        let prev_emoji = 99;
+        let name = '<?php echo $name; ?>';
 
-        $('.inputArea > input').on('change',function(){
-            var index = $(this).parent().index();
-
-            $(this).closest('.settingName').find('.inputArea > input').next().remove();
-
-            $('.inputBox_template').each(function(idx,el) {
-                var input = $(el).contents().find('input');
-                
-                if (input.val().trim() !== '') {
-                    
-                }
+        function initializeSwiper() {
+            swiper = new Swiper(".mySwiper", {
+                direction: "vertical",
+                slidesPerView: 3,
+                centeredSlides: true,
+                loop: true
             });
+        }
+        
+        $('.inputArea > input').on('change',function(){
+            let index = $(this).parent().index();
+            let inputField = `
+                <div class="inputBox">
+                    <input type="text" value="`+name.charAt(prev_emoji)+`" readonly>
+                </div>
+            `;
 
-            
-            $(this).parent().siblings().append($('#inputBox_template').html());
+            if(prev_emoji != 99){
+                $('.inputArea').eq(prev_emoji).find('input').next().remove()
+                $('.inputArea').eq(prev_emoji).append(inputField)
+            }
+
+            $(this).next().remove();
             $(this).parent().append($('#emoji_template').html());
-            swiper.init();
+            
+            if (swiper) {
+                swiper.destroy(); // Swiper 파괴
+            }
+            initializeSwiper();
+
+            prev_emoji = index;
         })
+
+        function next_page(){
+            if(!$('input[name=name]').is(':checked')){
+                alert('이모지로 숨기고 싶은 글자를 설정해주세요.')
+                return;
+            }
+            location.href="/settingInfo/setting_third.php"
+        }
     </script>
 </body>
 </html>

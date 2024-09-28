@@ -17,8 +17,8 @@ ini_set( "display_errors", 1 );
         </div>
         <div class="content">
             <div class="title">
-                <h2>준실명 설정 <img src="./images/info.png" alt=""></h2>
-                <p>태어난해와 성별을 설정해주세요(2/2)</p>
+                <h2>준실명 설정 <img src="/assets/dist/images/info.png" alt=""></h2>
+                <p>태어난해와 성별을 설정해주세요</p>
             </div>
             <div class="settingInfo">
                 <div class="set_year">

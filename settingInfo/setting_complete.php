@@ -17,7 +17,7 @@ ini_set( "display_errors", 1 );
         </div>
         <div class="content">
             <div class="title">
-                <h2>가입완료!</h2>
+                <h2>가입 완료!</h2>
             </div>
             <div class="completeInfo">
                 <img src="/assets/dist/images/oi_icon.png" alt="오이"/>

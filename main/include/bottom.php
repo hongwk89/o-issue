@@ -1,7 +1,14 @@
-<button type="button" class="reply" disabled="true">
+<?php if($_SERVER['REQUEST_URI'] == '/reply/'){ ?>
+<button href="/reply" type="button" class="reply">
+    <img src="/assets/dist/images/reply.png" alt="답글"/>
+    <span>의견 말하기</span>
+</button>
+<?php }else{ ?>
+<a href="/reply" type="button" class="reply disabled">
     <img src="/assets/dist/images/reply.png" alt="답글"/>
     <span>0,000,000</span>
-</button>
+</a>
+<?php } ?>
 <div class="btns">
     <button type="button" id="share_btn">
         <img src="/assets/dist/images/share.png" alt="공유하기"/>

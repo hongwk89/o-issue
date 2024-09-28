@@ -30,6 +30,7 @@ body {
   width: 1.5rem;
 }
 .settingInfoPage .content .title p {
+  margin-top:0.5rem;
   font-size: 1.5rem;
   color: #00d656;
 }
@@ -40,18 +41,40 @@ body {
   gap: 3rem;
   padding: 2rem 0;
 }
-.settingInfoPage .content .settingName > div {
+.settingInfoPage .content .settingName .name{
+  width:100%;
+  height:6rem;
+  border-radius: 0.5rem;
+  border: 1px solid #000;
+  margin:4rem 0;
+  padding:0 1rem;
+  font-size:3rem;
+  text-align: center;
+}
+.settingInfoPage .content .settingName.len2{
+  gap:4rem;
+}
+.settingInfoPage .content .settingName.len3{
+  gap:3rem;
+}
+.settingInfoPage .content .settingName.len4{
+  gap:2rem;
+}
+.settingInfoPage .content .settingName .inputArea > input{
+  margin-bottom:0.5rem;
+}
+.settingInfoPage .content .settingName .inputArea > div{
   width: 6.5rem;
   height: 6rem;
 }
-.settingInfoPage .content .settingName .inputBox {
+.settingInfoPage .content .settingName .inputArea .inputBox {
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: 1rem;
   border: 1px solid #000;
 }
-.settingInfoPage .content .settingName .inputBox > input {
+.settingInfoPage .content .settingName .inputArea .inputBox > input {
   font-size: 4.5rem;
   font-weight: bold;
   text-align: center;
@@ -60,14 +83,14 @@ body {
   background: none;
   margin-top: 0.3rem;
 }
-.settingInfoPage .content .settingName .emoji {
+.settingInfoPage .content .settingName .inputArea .emoji {
   position: relative;
   height: 18rem;
 }
-.settingInfoPage .content .settingName .emoji .mySwiper {
+.settingInfoPage .content .settingName .inputArea .emoji .mySwiper {
   height: 100%;
 }
-.settingInfoPage .content .settingName .emoji .mySwiper .swiper-slide {
+.settingInfoPage .content .settingName .inputArea .emoji .mySwiper .swiper-slide {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -75,7 +98,7 @@ body {
   height: 100%;
   font-size: 5rem;
 }
-.settingInfoPage .content .settingName .emoji::before {
+.settingInfoPage .content .settingName .inputArea .emoji::before {
   content: "";
   display: block;
   position: absolute;
@@ -86,7 +109,7 @@ body {
   z-index: 10;
   background: linear-gradient(to bottom, #fff, transparent);
 }
-.settingInfoPage .content .settingName .emoji::after {
+.settingInfoPage .content .settingName .inputArea .emoji::after {
   content: "";
   display: block;
   position: absolute;
@@ -174,15 +197,22 @@ body {
   font-weight: bold;
 }
 .settingInfoPage .content .btn {
+  display:flex;
+  justify-content: center;
+  gap:10px;
   text-align: center;
 }
-.settingInfoPage .content .btn a {
+.settingInfoPage .content .btn a,
+.settingInfoPage .content .btn button {
   display: inline-block;
-  padding: 2rem 6rem;
+  padding: 2rem 5rem;
   border-radius: 3rem;
   font-size: 1.7rem;
   color: #fff;
   background: #00d656;
+}
+.settingInfoPage .content .btn a.cancel{
+  background:#999;
 }
 .settingInfoPage .content .btn.two {
   display: flex;

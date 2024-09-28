@@ -126,6 +126,7 @@ $(document).ready(function () {
     $('.select input').on('change', function() {
         $('.select').hide();
         $('.result').fadeIn();
+        $('a.reply').removeClass('disabled')
 
         if($(this).parent().hasClass('ox')){ // 이지선다
             // 숫자들 카운팅
@@ -176,6 +177,12 @@ $(document).ready(function () {
             });
         }
     });
+
+    // 댓글 버튼
+    $('.reply').on('click',function(){
+        $(this).find('span').text('의견 말하기');
+
+    })
 });
 
 function countNumber(el,startNum,endNum){

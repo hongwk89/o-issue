@@ -7,7 +7,7 @@
         <div class="bottom">
             <div>
                 <img src="/assets/dist/images/pig.png" alt=""/>
-                <span><strong>홍원기(남)</strong><img src="/assets/dist/images/setting.png" alt="설정"/></span>
+                <span><strong>홍원기(남)</strong><a href="/settingInfo/setting_first.php?changeInfo=1"><img src="/assets/dist/images/setting.png" alt="설정"/></a></span>
                 <p>보유한 오이 0,000 oi<br/>
                 배급 오이 3 oi <span>(유통기한 00:00:00)</span></p>
             </div>

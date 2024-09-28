@@ -30,7 +30,7 @@
     </div>
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <script>
-        var swiper = new Swiper(".guideOI", {
+        let swiper = new Swiper(".guideOI", {
             pagination: {
                 el: ".swiper-pagination",
             },

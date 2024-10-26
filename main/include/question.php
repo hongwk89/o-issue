@@ -67,19 +67,19 @@
         <ul>
             <li>
                 <span class="name">첫번째 선택지</span> 
-                <p><span class="percent"></span><span class="count"></span></p>
+                <p><span class="percent"></span><span class="count" data-num="300"></span></p>
             </li>
             <li>
                 <span class="name">두번째 선택지</span> 
-                <p><span class="percent"></span><span class="count"></span></p>
+                <p><span class="percent"></span><span class="count" data-num="500"></span></p>
             </li>
             <li>
                 <span class="name">세번째 선택지</span> 
-                <p><span class="percent"></span><span class="count"></span></p>
+                <p><span class="percent"></span><span class="count" data-num="400"></span></p>
             </li>
             <li>
                 <span class="name">네번째 선택지</span> 
-                <p><span class="percent"></span><span class="count"></span></p>
+                <p><span class="percent"></span><span class="count" data-num="200"></span></p>
             </li>
         </ul>
     </div>

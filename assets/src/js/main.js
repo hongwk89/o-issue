@@ -148,10 +148,18 @@ $(document).ready(function () {
         if ($(this).parent().hasClass('multiple')) {
             // 사지선다
             const ctx = document.getElementById('pieChart');
-            let first_val = 300;
-            let second_val = 500;
-            let third_val = 400;
-            let fourth_val = 150;
+            let first_val = $('.four_options ul li:nth-child(1)')
+                .find('.count')
+                .data('num');
+            let second_val = $('.four_options ul li:nth-child(2)')
+                .find('.count')
+                .data('num');
+            let third_val = $('.four_options ul li:nth-child(3)')
+                .find('.count')
+                .data('num');
+            let fourth_val = $('.four_options ul li:nth-child(4)')
+                .find('.count')
+                .data('num');
             const val_arr = [first_val, second_val, third_val, fourth_val];
 
             setResultVal(val_arr);

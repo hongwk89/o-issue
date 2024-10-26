@@ -71,7 +71,7 @@ $(document).ready(function () {
     });
 
     // 시간 카운트다운
-    if($('#leftTime').length > 0){
+    if ($('#leftTime').length > 0) {
         setInterval(function time() {
             const date = new Date();
             let hour = 24 - date.getHours() - 1;
@@ -90,7 +90,7 @@ $(document).ready(function () {
     }
 
     // 공유하기 버튼
-    $('#share_btn').on('click', async () => {
+    $('.share_btn').on('click', async () => {
         const url = window.location.href;
 
         if (navigator.share) {
@@ -123,104 +123,151 @@ $(document).ready(function () {
     });
 
     // 문제 선택
-    $('.select input').on('change', function() {
+    $('.select input').on('change', function () {
         $('.select').hide();
         $('.result').fadeIn();
-        $('a.reply').removeClass('disabled')
+        $('a.reply').removeClass('disabled');
 
-        if($(this).parent().hasClass('ox')){ // 이지선다
+        if ($(this).parent().hasClass('ox')) {
+            // 이지선다
             // 숫자들 카운팅
-            $('.result .numbers span').each((idx,el)=>{
+            $('.result .numbers span').each((idx, el) => {
                 const startNum = $(el).text();
                 const endNum = $(el).data('num');
-                
-                countNumber($(el),startNum,endNum)
+
+                countNumber($(el), startNum, endNum);
             });
 
             // progress바
             const el = '.result .progress_bar .fill';
             const num = $(el).data('num');
 
-            countNumber($(el),50,num)
-            return;
+            countNumber($(el), 50, num);
         }
 
-        if($(this).parent().hasClass('multiple')){ // 사지선다
+        if ($(this).parent().hasClass('multiple')) {
+            // 사지선다
             const ctx = document.getElementById('pieChart');
             let first_val = 300;
             let second_val = 500;
             let third_val = 400;
             let fourth_val = 150;
-            const val_arr = [first_val,second_val,third_val,fourth_val]
+            const val_arr = [first_val, second_val, third_val, fourth_val];
 
             setResultVal(val_arr);
 
             new Chart(ctx, {
                 type: 'pie',
                 data: {
-                    datasets: [{
-                        data: [first_val, second_val, third_val, fourth_val],
-                        backgroundColor: [
-                        'rgb(0, 214, 86)',
-                        'rgb(255, 183, 0)',
-                        'rgb(84, 194, 255)',
-                        'rgb(255, 94, 142)'
-                        ],
-                        hoverOffset: 4
-                    }]
-                },options: {
+                    datasets: [
+                        {
+                            data: [
+                                first_val,
+                                second_val,
+                                third_val,
+                                fourth_val
+                            ],
+                            backgroundColor: [
+                                'rgb(0, 214, 86)',
+                                'rgb(255, 183, 0)',
+                                'rgb(84, 194, 255)',
+                                'rgb(255, 94, 142)'
+                            ],
+                            hoverOffset: 4
+                        }
+                    ]
+                },
+                options: {
                     animation: {
-                        duration: 2000,  // 애니메이션 지속 시간 (밀리초)
-                        easing: 'easeOutBounce'  // 애니메이션 이징
-                    },
+                        duration: 2000, // 애니메이션 지속 시간 (밀리초)
+                        easing: 'easeOutBounce' // 애니메이션 이징
+                    }
                 }
             });
         }
+
+        $('.bottom_buttons .reply').removeClass('disabled');
     });
 
-    // 댓글 버튼
-    $('.reply').on('click',function(){
-        $(this).find('span').text('의견 말하기');
+    // 댓글창 슬라이드
+    $('main .bottom_buttons .reply').on('click', function () {
+        $('#reply').addClass('on');
+    });
 
-    })
+    // 댓글
+    $('#reply .bar span').each(function (idx, el) {
+        $(el).css('width', $(el).data('per') + '%');
+    });
+    $('#reply .filter_area button').on('click', function () {
+        $(this).toggleClass('on');
+        $(this).next().toggle();
+    });
+
+    // 댓글창 높이
+    const body_height = $('body').innerHeight();
+    const reply_position = $('#reply .reply_area').position().top;
+    const button_height = $('.bottom_buttons').innerHeight();
+    $('#reply .reply_area .scroll_area').height(
+        body_height - reply_position - button_height
+    );
+
+    // like, favorite 버튼
+    $('.like, .favorite').on('click', function () {
+        $(this).toggleClass('on');
+    });
+
+    // 댓글 필터
+    $('#reply .filter_area ul li').on('click', function () {
+        const val = $(this).text();
+
+        $(this).parent().prev().text(val);
+        $(this).parent().hide();
+    });
 });
 
-function countNumber(el,startNum,endNum){
-    el.prop('Counter',startNum).animate({
-        Counter: endNum
-    }, {
-        duration: 2000, // svg 라인 애니메이션 시간 - 탭 fadein 시간
-        easing: 'swing',
-        step: function (now) {
-            if($(el).hasClass('fill')){
-                $(el).width((now)+'%');   
-            }else{
-                $(el).text(Math.ceil(now));
+function countNumber(el, startNum, endNum) {
+    el.prop('Counter', startNum).animate(
+        {
+            Counter: endNum
+        },
+        {
+            duration: 2000, // svg 라인 애니메이션 시간 - 탭 fadein 시간
+            easing: 'swing',
+            step: function (now) {
+                if ($(el).hasClass('fill')) {
+                    $(el).width(now + '%');
+                } else {
+                    $(el).text(Math.ceil(now));
+                }
+                $(el).attr('data-num', Math.ceil(now));
             }
-            $(el).attr('data-num',Math.ceil(now));
         }
-    });
+    );
 }
 
-function setContentHeight () {
+function setContentHeight() {
     const nav = $('nav');
     const content = $('#content');
-    const bottom = $('#bottom');
+    const bottom = $('.bottom_buttons');
 
-    if(nav.length > 0 && content.length > 0 && bottom.length > 0){
+    if (nav.length > 0 && content.length > 0 && bottom.length > 0) {
         const window_height = $(window).height();
         const nav_height = nav.height();
         const bottom_height = bottom.height();
 
-        $('content').height(window_height - nav_height - bottom_height)
+        $('content').height(window_height - nav_height - bottom_height);
     }
 }
 
-function setResultVal (val_arr){
-    const total_val = val_arr.reduce((acc,cur) => acc+cur,0);
+function setResultVal(val_arr) {
+    const total_val = val_arr.reduce((acc, cur) => acc + cur, 0);
 
-    $('.four_options ul li').each((idx,el) => {
-        countNumber($(el).find('.percent'),0,Math.round(val_arr[idx]/total_val*100))
-        countNumber($(el).find('.count'),0,val_arr[idx])
-    })
+    $('.four_options ul li').each((idx, el) => {
+        countNumber(
+            $(el).find('.percent'),
+            0,
+            Math.round((val_arr[idx] / total_val) * 100)
+        );
+        countNumber($(el).find('.count'), 0, val_arr[idx]);
+    });
 }

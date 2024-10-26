@@ -214,9 +214,6 @@ body {
 .settingInfoPage .content .btn a.cancel{
   background:#999;
 }
-.settingInfoPage .content .btn.goback{
-  margin-top:2rem;
-}
 .settingInfoPage .content .btn.two {
   display: flex;
   gap: 1rem;

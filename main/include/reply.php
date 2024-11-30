@@ -78,6 +78,12 @@
                 "like" => 1
             ]
         ]
+    ];
+    $user = [
+        "answer_type" => 2,
+        "color" => "#6dcc4a",
+        "rank" => 4,
+        "name" => "팜하니"
     ]
 ?>
 
@@ -181,7 +187,7 @@
         <div class="bottom_buttons">
             <button type="button" class="reply disabled">
                 <img src="/assets/dist/images/reply.png" alt="답글"/>
-                <span class="speak" onclick>의견 말히기</span>
+                <span class="speak" onclick="reply()">의견 말히기</span>
             </button>
             <div class="btns">
                 <button type="button" class="share_btn">
@@ -192,4 +198,8 @@
             </div>
         </div>
     </div>
-</div>  
+</div>
+
+<script>
+    
+</script>

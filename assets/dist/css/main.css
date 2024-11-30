@@ -146,18 +146,6 @@ main #content .select .multiple label {
     border-radius: 1rem;
     font-size: 1.5rem;
 }
-main #content .select .multiple label:nth-of-type(1) {
-    background: var(--main-color);
-}
-main #content .select .multiple label:nth-of-type(2) {
-    background: #ffb700;
-}
-main #content .select .multiple label:nth-of-type(3) {
-    background: #54c2ff;
-}
-main #content .select .multiple label:nth-of-type(4) {
-    background: #ff5e8e;
-}
 main #content .result {
     display: none;
     margin-top: 2rem;
@@ -178,11 +166,9 @@ main #content .result .two_options .progress_bar {
     width: 100%;
     height: 0.8rem;
     border-radius: 0.4rem;
-    background: #ffe500;
     overflow: hidden;
 }
 main #content .result .two_options .progress_bar .fill {
-    background: var(--main-color);
     width: 50%;
     height: 100%;
 }
@@ -231,25 +217,12 @@ main #content .result .four_options ul li .name {
     display: flex;
     align-items: center;
 }
-main #content .result .four_options ul li .name::before {
-    content: '';
+main #content .result .four_options ul li .name span {
     display: block;
     width: 1.5rem;
     height: 1.5rem;
     border-radius: 50%;
     margin-right: 0.5rem;
-}
-main #content .result .four_options ul li:nth-child(1) .name::before {
-    background-color: #00d656;
-}
-main #content .result .four_options ul li:nth-child(2) .name::before {
-    background-color: #ffb700;
-}
-main #content .result .four_options ul li:nth-child(3) .name::before {
-    background-color: #ff5e8e;
-}
-main #content .result .four_options ul li:nth-child(4) .name::before {
-    background-color: #54c2ff;
 }
 main #content .result .four_options ul li .percent::after {
     content: '%';
@@ -308,12 +281,6 @@ main #content .result .four_options ul li .count::after {
 .bottom_buttons .btns .favorite.on {
     background: url(/assets/dist/images/favorite_on.png) 0 50% no-repeat;
     background-size: 100%;
-}
-main .bottom_buttons .speak {
-    display: none;
-}
-#reply .bottom_buttons .reply_count {
-    display: none;
 }
 
 #menu_content {
@@ -540,12 +507,6 @@ main .bottom_buttons .speak {
     display: block;
     height: 100%;
 }
-#reply .result_area .two .bar span:first-child {
-    background: var(--main-color);
-}
-#reply .result_area .two .bar span:last-child {
-    background: #ffe500;
-}
 #reply .result_area .answer {
     display: flex;
     justify-content: space-between;
@@ -553,18 +514,6 @@ main .bottom_buttons .speak {
 #reply .result_area .answer span {
     color: #999999;
     font-size: 1.25rem;
-}
-#reply .result_area .four .bar span:nth-child(1) {
-    background: var(--main-color);
-}
-#reply .result_area .four .bar span:nth-child(2) {
-    background: #ffb700;
-}
-#reply .result_area .four .bar span:nth-child(3) {
-    background: #54c2ff;
-}
-#reply .result_area .four .bar span:nth-child(4) {
-    background: #ff5e8e;
 }
 #reply .filter_area {
     padding: 0 2rem;
@@ -629,7 +578,7 @@ main .bottom_buttons .speak {
     content: '';
     display: block;
     position: sticky;
-    bottom: 0;
+    bottom: -1px;
     left: 0;
     width: 100%;
     height: 40px;
@@ -668,21 +617,6 @@ main .bottom_buttons .speak {
 #reply .reply_area .scroll_area ul li .user .rank img {
     width: 70%;
 }
-#reply .reply_area .scroll_area ul li .user .rank.green {
-    background: var(--main-color);
-}
-#reply .reply_area .scroll_area ul li .user .rank.yellow {
-    background: #ffe500;
-}
-#reply .reply_area .scroll_area ul li .user .rank.orange {
-    background: #ffb700;
-}
-#reply .reply_area .scroll_area ul li .user .rank.blue {
-    background: #54c2ff;
-}
-#reply .reply_area .scroll_area ul li .user .rank.pink {
-    background: #ff5e8e;
-}
 #reply .reply_area .scroll_area ul li .user .name {
     color: #000;
     font-weight: bold;
@@ -697,6 +631,9 @@ main .bottom_buttons .speak {
     line-height: 1.3;
     border-radius: 1rem;
     margin-top: -0.5rem;
+}
+#reply .reply_area .scroll_area ul li .text p {
+    word-break: break-all;
 }
 #reply .reply_area .scroll_area ul li .text .oi {
     display: flex;

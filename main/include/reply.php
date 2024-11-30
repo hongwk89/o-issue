@@ -1,8 +1,83 @@
-<?php $type = 'four'?>
 <?php
-    $data = [
-        ['answer_type' => '1', 'user' => '오늘의 이슈는 대박칠 수 있을까?', 'favorite' => 0],
-        
+    $type = 'four';
+    $rank = [
+        'pig',
+        'dog',
+        'human',
+        'farmer',
+        '3',
+        '2',
+        '1'
+    ];
+    $data = ["color" => ['#6dcc4a','#ffe500','#00D656','#54c2ff'],
+        "data" => [
+            [
+                "answer_type" => 1,
+                "color" => "#3535ff",
+                "user" => [
+                    "rank" => 1,
+                    "name" => "카리나"
+                ],
+                "text" => "aaaaaaaa",
+                "oi" => 2323,
+                "like" => 0
+            ],
+            [
+                "answer_type" => 2,
+                "color" => "#ffe500",
+                "user" => [
+                    "rank" => 1,
+                    "name" => "윈터"
+                ],
+                "text" => "ㅠㅠㅠㅠㅠㅠㅠㅠㅠㅠㅠㅠㅠㅠ",
+                "oi" => 2323,
+                "like" => 1
+            ],
+            [
+                "answer_type" => 3,
+                "color" => "#00D656",
+                "user" => [
+                    "rank" => 2,
+                    "name" => "장원영"
+                ],
+                "text" => "bbbbbbbbbbbb",
+                "oi" => 2323,
+                "like" => 0
+            ],
+            [
+                "answer_type" => 4,
+                "color" => "#54c2ff",
+                "user" => [
+                    "rank" => 3,
+                    "name" => "안유진"
+                ],
+                "text" => "ccccccccccccccccccccccc",
+                "oi" => 2323,
+                "like" => 1
+            ],
+            [
+                "answer_type" => 1,
+                "color" => "#ff5e8e",
+                "user" => [
+                    "rank" => 4,
+                    "name" => "강해린"
+                ],
+                "text" => "ddddddddddddddddddddddddddddd",
+                "oi" => 2323,
+                "like" => 0
+            ],
+            [
+                "answer_type" => 2,
+                "color" => "#6dcc4a",
+                "user" => [
+                    "rank" => 4,
+                    "name" => "팜하니"
+                ],
+                "text" => "ㄷㄷㄷㄷㄷㄷㄷㄷㄷㄷㄷㄷㄷㄷㄷㄷㄷㄷㄷㄷ",
+                "oi" => 2323,
+                "like" => 1
+            ]
+        ]
     ]
 ?>
 
@@ -12,8 +87,8 @@
         <?php if($type == 'two'){ ?>
             <div class="two">
                 <div class="bar">
-                    <span data-per="30"></span>
-                    <span data-per="70"></span>
+                    <span data-per="30" style="background:<?php echo $data['color'][0]?>"></span>
+                    <span data-per="70" style="background:<?php echo $data['color'][1]?>"></span>
                 </div>
                 <div class="answer">
                     <span>응 / 30% / 3,000k</span>
@@ -23,10 +98,10 @@
         <?php }else{ ?>
             <div class="four">
                 <div class="bar">
-                    <span data-per="40"></span>
-                    <span data-per="30"></span>
-                    <span data-per="20"></span>
-                    <span data-per="10"></span>
+                    <span data-per="40" style="background:<?php echo $data['color'][0]?>"></span>
+                    <span data-per="30" style="background:<?php echo $data['color'][1]?>"></span>
+                    <span data-per="20" style="background:<?php echo $data['color'][2]?>"></span>
+                    <span data-per="10" style="background:<?php echo $data['color'][3]?>"></span>
                 </div>
                 <div class="answer">
                     <span>40% / 30% /20% / 10%</span>
@@ -80,48 +155,41 @@
     <div class="reply_area">
         <div class="scroll_area">
             <ul>
-                <li>
+            <?php foreach($data['data'] as $key => $val){?>
+                <li data-type="<?php echo $val['answer_type']?>">
                     <div class="user">
-                        <span class="rank yellow">
-                            <img src="/assets/dist/images/pig.png" alt=""/>
+                        <span class="rank" style="background:<?php echo $val['color'] ?>">
+                            <img src="/assets/dist/images/<?php echo $rank[$val['user']['rank'] - 1]?>.png" alt=""/>
                         </span>
                         <span class="name">
-                            카리나(22여)
+                            <?php echo $val['user']['name']?>
                         </span>
                     </div>
                     <div class="text">
                         <p>
-                        오이의 댓글 글자수는 공백 포함, 80자 이내로 제한합니다. 의견을 함축하고 전달을 높이는 것이 중요합니다. 건강한 인터넷 문화를 추구합니다.
+                        <?php echo $val['text']?>
                         </p>
                         <div class="oi">
-                            <span class="count">0,000 oi</span>
-                            <button type="button" class="like"></button>
+                            <span class="count"><?php echo number_format($val['oi'])?> oi</span>
+                            <button type="button" class="like <?php echo $val['like'] == 1 ? 'on': '' ?>"></button>
                         </div>
                     </div>
                 </li>
-                <li class="right">
-                    <div class="user">
-                        <span class="name">
-                            윈터(22여)
-                        </span>
-                        <span class="rank green">
-                            <img src="/assets/dist/images/pig.png" alt=""/>
-                        </span>
-                    </div>
-                    <div class="text">
-                        <p>
-                        오이의 댓글 글자수는 공백 포함, 80자 이내로 제한합니다. 의견을 함축하고 전달을 높이는 것이 중요합니다. 건강한 인터넷 문화를 추구합니다.
-                        </p>
-                        <div class="oi">
-                            <span class="count">0,000 oi</span>
-                            <button type="button" class="like"></button>
-                        </div>
-                    </div>
-                </li>
+            <?php }?>
             </ul>
         </div>
         <div class="bottom_buttons">
-            <?php include $_SERVER['DOCUMENT_ROOT'].'/main/include/bottom.php'?>
+            <button type="button" class="reply disabled">
+                <img src="/assets/dist/images/reply.png" alt="답글"/>
+                <span class="speak" onclick>의견 말히기</span>
+            </button>
+            <div class="btns">
+                <button type="button" class="share_btn">
+                    <img src="/assets/dist/images/share.png" alt="공유하기"/>
+                </button>
+                <button type="button" class="favorite">
+                </button>
+            </div>
         </div>
     </div>
 </div>  

@@ -124,6 +124,8 @@ $(document).ready(function () {
 
     // 문제 선택
     $('.select input').on('change', function () {
+        const index = $(this).index() / 2 + 1;
+
         $('.select').hide();
         $('.result').fadeIn();
         $('a.reply').removeClass('disabled');
@@ -148,16 +150,16 @@ $(document).ready(function () {
         if ($(this).parent().hasClass('multiple')) {
             // 사지선다
             const ctx = document.getElementById('pieChart');
-            let first_val = $('.four_options ul li:nth-child(1)')
+            const first_val = $('.four_options ul li:nth-child(1)')
                 .find('.count')
                 .data('num');
-            let second_val = $('.four_options ul li:nth-child(2)')
+            const second_val = $('.four_options ul li:nth-child(2)')
                 .find('.count')
                 .data('num');
-            let third_val = $('.four_options ul li:nth-child(3)')
+            const third_val = $('.four_options ul li:nth-child(3)')
                 .find('.count')
                 .data('num');
-            let fourth_val = $('.four_options ul li:nth-child(4)')
+            const fourth_val = $('.four_options ul li:nth-child(4)')
                 .find('.count')
                 .data('num');
             const val_arr = [first_val, second_val, third_val, fourth_val];
@@ -195,6 +197,12 @@ $(document).ready(function () {
         }
 
         $('.bottom_buttons .reply').removeClass('disabled');
+
+        $('#reply .reply_area ul li').each(function (idx, el) {
+            if ($(el).data('type') == index) {
+                $(el).addClass('right');
+            }
+        });
     });
 
     // 댓글창 슬라이드

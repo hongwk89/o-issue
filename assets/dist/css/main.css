@@ -656,3 +656,9 @@ main #content .result .four_options ul li .count::after {
     background: url(/assets/dist/images/heart_on.png) 0 0 no-repeat;
     background-size: 100%;
 }
+#reply .reply_area .scroll_area ul li input {
+    border: none;
+    background: none;
+    width: 100%;
+    outline: none;
+}

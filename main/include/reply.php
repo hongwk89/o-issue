@@ -83,7 +83,7 @@
         "answer_type" => 2,
         "color" => "#6dcc4a",
         "rank" => 4,
-        "name" => "팜하니"
+        "name" => "홍원기"
     ]
 ?>
 
@@ -200,6 +200,51 @@
     </div>
 </div>
 
+<template>
+<li id="user_reply" data-type="<?php echo $user['answer_type']?>" class="right">
+    <div class="user">
+        <span class="rank" style="background:<?php echo $user['color'] ?>">
+            <img src="/assets/dist/images/<?php echo $rank[$user['rank'] - 1]?>.png" alt=""/>
+        </span>
+        <span class="name">
+            <?php echo $user['name']?>
+        </span>
+    </div>
+    <div class="text">
+        <form id="reply_form" onsubmit="reply_submit(event)">
+            <input type="text" />
+        </form>
+        <p style="display: none">
+        </p>
+        <div style="display: none" class="oi">
+            <span class="count">0 oi</span>
+        </div>
+    </div>
+</li>
+</template>
+
 <script>
-    
+    function reply(){
+        $('.bottom_buttons .reply').addClass('disabled')
+
+        $('.reply_area .scroll_area').animate({
+            scrollTop: $('.reply_area .scroll_area')[0].scrollHeight
+        }, 500);
+
+        const template = $('template')[0].content.cloneNode(true);
+
+        $('.scroll_area ul').append(template)
+
+        $('#user_reply input').focus();
+    }
+    function reply_submit(e){
+        e.preventDefault();
+
+        const value = $('#user_reply input').val();
+
+        $('#user_reply input').hide()
+        $('#user_reply p').text(value);
+        $('#user_reply p').show();
+        $('#user_reply .oi').show();
+    }
 </script>

@@ -150,7 +150,6 @@ main #content .select .multiple label {
     font-size: 1.5rem;
 }
 main #content .result {
-    display: none;
     margin-top: 2rem;
 }
 main #content .result .two_options {
@@ -453,7 +452,7 @@ main #content .result .four_options ul li .count::after {
     bottom: 0;
     background: linear-gradient(to top, #fff, transparent);
 }
-#menu_content .menu_pop_wrap .oi_list .swiper-slide {
+#menu_content .menu_pop_wrap .oi_list .swiper-slide a {
     display: flex;
     align-items: center;
 }
@@ -473,6 +472,7 @@ main #content .result .four_options ul li .count::after {
 }
 #menu_content .menu_pop_wrap .oi_list .swiper-slide p {
     font-size: 1.5rem;
+    color: #000;
 }
 #menu_content .menu_pop_wrap .oi_list .swiper-slide img + p {
     font-weight: 700;
@@ -661,4 +661,15 @@ main #content .result .four_options ul li .count::after {
     background: none;
     width: 100%;
     outline: none;
+}
+#reply.past_oi {
+    background: #fff;
+}
+#reply.past_oi h5 {
+    font-size: 2.5rem;
+    font-weight: bold;
+    text-align: center;
+}
+.past_result .result {
+    display: block !important;
 }

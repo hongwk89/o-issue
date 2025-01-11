@@ -58,18 +58,7 @@ $data = [
     </div>
     <div class="past_oi_list oi_list">
         <div class="swiper-wrapper">
-            <?php foreach($data as $key => $val){
-                $day = intval(explode("-",$val['day'])[2]);
-                $day_yoil = ($yoil[date('w',strtotime($val['day']))]);
-                ?>
-                <div class="swiper-slide">
-                    <span class="<?php echo ($day_yoil == '일' ? 'sunday' : '') ?>"><?php echo $day; ?>(<?php echo $day_yoil; ?>)</span>
-                    <?php if($val['favorite']){?>
-                        <img src="/assets/dist/images/favorite.png" alt="별"/>
-                    <?php }?>
-                    <p><?php echo $val['title']; ?></p>
-                </div>
-            <?php }?>
+            
         </div>
     </div>
 </div>
@@ -133,22 +122,24 @@ $data = [
 
         data.forEach(item => {
             const itemDate = new Date(item.day);
-            const itemDay = itemDate.getDate();
+            const itemDay = itemDate.getDate().toString();
             const itemYoil = yoil[itemDate.getDay()];
-            const swiperSlide = $('<div class="swiper-slide"></div>');            
+            const swiperSlide = $('<div class="swiper-slide"></div>');
+            const aLink = $('<a href="/pastOi?date='+year+month.padStart(2,0)+itemDay.padStart(2,0)+'"></a>')
             const daySpan = $('<span></span>').text(`${itemDay}(${itemYoil})`);
 
             if(itemYoil =='일'){
                 daySpan.addClass('sunday');
             }
 
-            swiperSlide.append(daySpan);
+            aLink.append(daySpan);
 
             if(item.favorite){
-                swiperSlide.append('<img src="/assets/dist/images/favorite.png" alt="별"/>');
+                aLink.append('<img src="/assets/dist/images/favorite.png" alt="별"/>');
             }
 
-            swiperSlide.append(`<p>${item.title}</p>`);
+            aLink.append(`<p>${item.title}</p>`);
+            swiperSlide.append(aLink);
             past_oi_list_swiper.append(swiperSlide);
         })
         past_oi_list.update()

@@ -1,5 +1,6 @@
 import Chart from 'chart.js/auto';
 
+// main
 $(document).ready(function () {
     // 컨텐츠 사이즈
     setContentHeight();
@@ -124,89 +125,32 @@ $(document).ready(function () {
 
     // 문제 선택
     $('.select input').on('change', function () {
-        const index = $(this).index() / 2 + 1;
+        const index = $(this).index() / 2;
 
-        $('.select').hide();
-        $('.result').fadeIn();
-        $('a.reply').removeClass('disabled');
+        saveFeedback({ answer: index });
+        return;
+    });
 
-        if ($(this).parent().hasClass('ox')) {
+    if (location.pathname.includes('result')) {
+        if (false) {
             // 이지선다
             // 숫자들 카운팅
-            $('.result .numbers span').each((idx, el) => {
-                const startNum = $(el).text();
-                const endNum = $(el).data('num');
-
-                countNumber($(el), startNum, endNum);
-            });
-
-            // progress바
-            const el = '.result .progress_bar .fill';
-            const num = $(el).data('num');
-
-            countNumber($(el), 50, num);
-        }
-
-        if ($(this).parent().hasClass('multiple')) {
+            two_result();
+        } else {
             // 사지선다
-            const ctx = document.getElementById('pieChart');
-            const first_val = $('.four_options ul li:nth-child(1)')
-                .find('.count')
-                .data('num');
-            const second_val = $('.four_options ul li:nth-child(2)')
-                .find('.count')
-                .data('num');
-            const third_val = $('.four_options ul li:nth-child(3)')
-                .find('.count')
-                .data('num');
-            const fourth_val = $('.four_options ul li:nth-child(4)')
-                .find('.count')
-                .data('num');
-            const val_arr = [first_val, second_val, third_val, fourth_val];
-
-            setResultVal(val_arr);
-
-            new Chart(ctx, {
-                type: 'pie',
-                data: {
-                    datasets: [
-                        {
-                            data: [
-                                first_val,
-                                second_val,
-                                third_val,
-                                fourth_val
-                            ],
-                            backgroundColor: [
-                                'rgb(0, 214, 86)',
-                                'rgb(255, 183, 0)',
-                                'rgb(84, 194, 255)',
-                                'rgb(255, 94, 142)'
-                            ],
-                            hoverOffset: 4
-                        }
-                    ]
-                },
-                options: {
-                    animation: {
-                        duration: 2000, // 애니메이션 지속 시간 (밀리초)
-                        easing: 'easeOutBounce' // 애니메이션 이징
-                    }
-                }
-            });
+            four_result();
         }
 
-        $('.bottom_buttons .reply').removeClass('disabled');
-
+        const index = 1; // 내가 선택한 번호
         $('#reply .reply_area ul li').each(function (idx, el) {
             if ($(el).data('type') == index) {
                 $(el).addClass('right');
             }
         });
-    });
+    }
 
     // 댓글창 슬라이드
-    $('main .bottom_buttons .reply').on('click', function () {
+    $('main .bottom_buttons .reply:not(.tell)').on('click', function () {
         $('#reply').addClass('on');
     });
 
@@ -220,12 +164,14 @@ $(document).ready(function () {
     });
 
     // 댓글창 높이
-    const body_height = $('body').innerHeight();
-    const reply_position = $('#reply .reply_area').position().top;
-    const button_height = $('.bottom_buttons').innerHeight();
-    $('#reply .reply_area .scroll_area').height(
-        body_height - reply_position - button_height
-    );
+    if ($('#reply').length) {
+        const body_height = $('body').innerHeight();
+        const reply_position = $('#reply .reply_area').position().top;
+        const button_height = $('.bottom_buttons').innerHeight();
+        $('#reply .reply_area .scroll_area').height(
+            body_height - reply_position - button_height
+        );
+    }
 
     // like, favorite 버튼
     $('.like, .favorite').on('click', function () {
@@ -239,6 +185,44 @@ $(document).ready(function () {
         $(this).parent().prev().text(val);
         $(this).parent().hide();
     });
+
+    // 의견 말하기 버튼 클릭
+    $('main .bottom_buttons .reply.tell').on('click', function () {
+        $('.bottom_buttons .reply').addClass('disabled');
+
+        $('.reply_area .scroll_area').animate(
+            {
+                scrollTop: $('.reply_area .scroll_area')[0].scrollHeight
+            },
+            500
+        );
+
+        const template = $('template').html();
+
+        $('.scroll_area ul').append(template);
+
+        $('#reply_form input').focus();
+    });
+
+    // 댓글 추가
+    $(document).on('submit', '#reply_form', function (e) {
+        e.preventDefault();
+
+        const value = $(this).find('input').val();
+
+        $(this).find('input').hide();
+        $(this).siblings('p').text(value).show();
+        $(this).siblings('.oi').show();
+    });
+
+    if ($('.past_result').length) {
+        if ($('.two_options').length) {
+            two_result();
+        }
+        if ($('.four_options').length) {
+            four_result();
+        }
+    }
 });
 
 function countNumber(el, startNum, endNum) {
@@ -286,4 +270,78 @@ function setResultVal(val_arr) {
         );
         countNumber($(el).find('.count'), 0, val_arr[idx]);
     });
+}
+
+function two_result() {
+    $('.result .numbers span').each((idx, el) => {
+        const startNum = $(el).text();
+        const endNum = $(el).data('num');
+
+        countNumber($(el), startNum, endNum);
+    });
+
+    // progress바
+    const el = '.result .progress_bar .fill';
+    const num = $(el).data('num');
+
+    countNumber($(el), 50, num);
+}
+function four_result() {
+    const ctx = document.getElementById('pieChart');
+    const first_val = $('.four_options ul li:nth-child(1)')
+        .find('.count')
+        .data('num');
+    const second_val = $('.four_options ul li:nth-child(2)')
+        .find('.count')
+        .data('num');
+    const third_val = $('.four_options ul li:nth-child(3)')
+        .find('.count')
+        .data('num');
+    const fourth_val = $('.four_options ul li:nth-child(4)')
+        .find('.count')
+        .data('num');
+    const val_arr = [first_val, second_val, third_val, fourth_val];
+
+    setResultVal(val_arr);
+
+    new Chart(ctx, {
+        type: 'pie',
+        data: {
+            datasets: [
+                {
+                    data: [first_val, second_val, third_val, fourth_val],
+                    backgroundColor: [
+                        'rgb(0, 214, 86)',
+                        'rgb(255, 183, 0)',
+                        'rgb(84, 194, 255)',
+                        'rgb(255, 94, 142)'
+                    ],
+                    hoverOffset: 4
+                }
+            ]
+        },
+        options: {
+            animation: {
+                duration: 2000, // 애니메이션 지속 시간 (밀리초)
+                easing: 'easeOutBounce' // 애니메이션 이징
+            }
+        }
+    });
+}
+
+async function saveFeedback(data) {
+    await fetch('/feedbacks/', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(data)
+    })
+        .then((res) => {
+            window.location.href = '/result';
+        })
+        .catch((error) => {
+            alert(error.response.data.message);
+            throw new Error(error.response.data.message);
+        });
 }

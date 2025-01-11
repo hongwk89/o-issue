@@ -42,15 +42,18 @@ $data = [
     <div class="oi_basket_list oi_list">
         <div class="swiper-wrapper">
             <?php foreach($data as $key => $val){
+                $date = str_replace('-','',$val['day']);
                 $day = intval(explode("-",$val['day'])[2]);
                 $day_yoil = ($yoil[date('w',strtotime($val['day']))]);
                 ?>
                 <div class="swiper-slide">
-                    <span class="<?php echo ($day_yoil == '일' ? 'sunday' : '') ?>"><?php echo $day; ?>(<?php echo $day_yoil; ?>)</span>
-                    <?php if($val['favorite']){?>
-                        <img src="/assets/dist/images/favorite.png" alt="별"/>
-                    <?php }?>
-                    <p><?php echo $val['title']; ?></p>
+                    <a href="/pastOi?date=<?php echo $date ?>">
+                        <span class="<?php echo ($day_yoil == '일' ? 'sunday' : '') ?>"><?php echo $day; ?>(<?php echo $day_yoil; ?>)</span>
+                        <?php if($val['favorite']){?>
+                            <img src="/assets/dist/images/favorite.png" alt="별"/>
+                        <?php }?>
+                        <p><?php echo $val['title']; ?></p>
+                    </a>
                 </div>
             <?php }?>
         </div>

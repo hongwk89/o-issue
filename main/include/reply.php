@@ -12,7 +12,7 @@
     $data = ["color" => ['#6dcc4a','#ffe500','#00D656','#54c2ff'],
         "data" => [
             [
-                "answer_type" => 1,
+                "answer_type" => 0,
                 "color" => "#3535ff",
                 "user" => [
                     "rank" => 1,
@@ -23,7 +23,7 @@
                 "like" => 0
             ],
             [
-                "answer_type" => 2,
+                "answer_type" => 1,
                 "color" => "#ffe500",
                 "user" => [
                     "rank" => 1,
@@ -34,7 +34,7 @@
                 "like" => 1
             ],
             [
-                "answer_type" => 3,
+                "answer_type" => 2,
                 "color" => "#00D656",
                 "user" => [
                     "rank" => 2,
@@ -45,7 +45,7 @@
                 "like" => 0
             ],
             [
-                "answer_type" => 4,
+                "answer_type" => 3,
                 "color" => "#54c2ff",
                 "user" => [
                     "rank" => 3,
@@ -185,9 +185,9 @@
             </ul>
         </div>
         <div class="bottom_buttons">
-            <button type="button" class="reply disabled">
+            <button type="button" class="reply tell">
                 <img src="/assets/dist/images/reply.png" alt="답글"/>
-                <span class="speak" onclick="reply()">의견 말히기</span>
+                <span class="speak">의견 말히기</span>
             </button>
             <div class="btns">
                 <button type="button" class="share_btn">
@@ -211,8 +211,8 @@
         </span>
     </div>
     <div class="text">
-        <form id="reply_form" onsubmit="reply_submit(event)">
-            <input type="text" />
+        <form id="reply_form">
+            <input type="text" placeholder="의견 말하기"/>
         </form>
         <p style="display: none">
         </p>
@@ -222,29 +222,3 @@
     </div>
 </li>
 </template>
-
-<script>
-    function reply(){
-        $('.bottom_buttons .reply').addClass('disabled')
-
-        $('.reply_area .scroll_area').animate({
-            scrollTop: $('.reply_area .scroll_area')[0].scrollHeight
-        }, 500);
-
-        const template = $('template')[0].content.cloneNode(true);
-
-        $('.scroll_area ul').append(template)
-
-        $('#user_reply input').focus();
-    }
-    function reply_submit(e){
-        e.preventDefault();
-
-        const value = $('#user_reply input').val();
-
-        $('#user_reply input').hide()
-        $('#user_reply p').text(value);
-        $('#user_reply p').show();
-        $('#user_reply .oi').show();
-    }
-</script>

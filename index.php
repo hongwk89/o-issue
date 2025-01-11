@@ -11,10 +11,10 @@ ini_set( "display_errors", 1 );
 </head>
 <body>
     <main>
-        <?php include $_SERVER['DOCUMENT_ROOT'].'/main/include/nav.php'?>
+        <?php include $_SERVER['DOCUMENT_ROOT'].'/include/nav.php'?>
         <div id="content">
-            <?php include $_SERVER['DOCUMENT_ROOT'].'/main/include/question.php'?>
-            <?php include $_SERVER['DOCUMENT_ROOT'].'/main/include/menu.php'?>
+            <?php include $_SERVER['DOCUMENT_ROOT'].'/include/question.php'?>
+            <?php include $_SERVER['DOCUMENT_ROOT'].'/include/menu.php'?>
         </div>
     </main>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>

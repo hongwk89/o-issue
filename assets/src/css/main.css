@@ -570,6 +570,20 @@ main #content .result .four_options ul li .count::after {
 #reply .filter_area > div > ul > li.on {
     font-weight: bold;
 }
+#reply .filter_area.v2 {
+    background: var(--main-color);
+    color: #fff;
+    align-items: center;
+    font-size: 1.5rem;
+    width: calc(100% - 4rem);
+    margin: 0 auto;
+    border-radius: 4rem;
+    padding: 1.5rem 3rem;
+}
+#reply .filter_area.v2 button {
+    color: #fff;
+    border-color: #fff;
+}
 #reply .reply_area {
     background: #fff;
     border-radius: 3rem 3rem 0 0;

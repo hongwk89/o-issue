@@ -12,7 +12,7 @@ $color = ['#39c449','#ffb700','#54c2ff','#ff5e8e'];
 </head>
 <body>
     <main>
-        <?php include $_SERVER['DOCUMENT_ROOT'].'/main/include/nav.php'?>
+        <?php include $_SERVER['DOCUMENT_ROOT'].'/include/nav.php'?>
         <div id="content">
             <div class="inner_wrap past_result">
                 <div class="title">
@@ -68,9 +68,9 @@ $color = ['#39c449','#ffb700','#54c2ff','#ff5e8e'];
             </div>
 
             <div class="bottom_buttons">
-                <button type="button" class="reply disabled">
-                    <img src="/assets/dist/images/reply.png" alt="답글"/>
-                    <span class="reply_count">0,000,000</span>
+                <button type="button" class="reply">
+                    <img src="/assets/dist/images/magnifier.png" alt="돋보기"/>
+                    <span class="reply_count">자세히 보기</span>
                 </button>
                 <div class="btns">
                     <button type="button" class="share_btn">
@@ -82,6 +82,7 @@ $color = ['#39c449','#ffb700','#54c2ff','#ff5e8e'];
             </div>
         </div>
     </main>
+    <?php include $_SERVER['DOCUMENT_ROOT'].'/include/detail.php'?>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
     <script src='/assets/dist/js/main.js'></script>
 </body>

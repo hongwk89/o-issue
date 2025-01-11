@@ -125,7 +125,7 @@ $data = [
             const itemDay = itemDate.getDate().toString();
             const itemYoil = yoil[itemDate.getDay()];
             const swiperSlide = $('<div class="swiper-slide"></div>');
-            const aLink = $('<a href="/pastOi?date='+year+month.padStart(2,0)+itemDay.padStart(2,0)+'"></a>')
+            const aLink = $('<a href="/pastoi?date='+year+month.padStart(2,0)+itemDay.padStart(2,0)+'"></a>')
             const daySpan = $('<span></span>').text(`${itemDay}(${itemYoil})`);
 
             if(itemYoil =='일'){

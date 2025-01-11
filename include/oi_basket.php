@@ -47,7 +47,7 @@ $data = [
                 $day_yoil = ($yoil[date('w',strtotime($val['day']))]);
                 ?>
                 <div class="swiper-slide">
-                    <a href="/pastOi?date=<?php echo $date ?>">
+                    <a href="/pastoi?date=<?php echo $date ?>">
                         <span class="<?php echo ($day_yoil == '일' ? 'sunday' : '') ?>"><?php echo $day; ?>(<?php echo $day_yoil; ?>)</span>
                         <?php if($val['favorite']){?>
                             <img src="/assets/dist/images/favorite.png" alt="별"/>

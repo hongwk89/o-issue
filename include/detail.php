@@ -1,6 +1,71 @@
 <?php
     $type = 'four';
-    $color = ['#39c449','#ffb700','#54c2ff','#ff5e8e']
+    $color = ['#39c449','#ffb700','#54c2ff','#ff5e8e'];
+    $rank = [
+        'pig',
+        'dog',
+        'human',
+        'farmer',
+        '3',
+        '2',
+        '1'
+    ];
+    $data = [
+            [
+                "color" => "#3535ff",
+                "user" => [
+                    "rank" => 1,
+                    "name" => "카리나"
+                ],
+                "text" => "aaaaaaaa",
+                "oi" => 2323,
+            ],
+            [
+                "color" => "#ffe500",
+                "user" => [
+                    "rank" => 1,
+                    "name" => "윈터"
+                ],
+                "text" => "ㅠㅠㅠㅠㅠㅠㅠㅠㅠㅠㅠㅠㅠㅠ",
+                "oi" => 2323,
+            ],
+            [
+                "color" => "#00D656",
+                "user" => [
+                    "rank" => 2,
+                    "name" => "장원영"
+                ],
+                "text" => "bbbbbbbbbbbb",
+                "oi" => 2323,
+            ],
+            [
+                "color" => "#54c2ff",
+                "user" => [
+                    "rank" => 3,
+                    "name" => "안유진"
+                ],
+                "text" => "ccccccccccccccccccccccc",
+                "oi" => 2323,
+            ],
+            [
+                "color" => "#ff5e8e",
+                "user" => [
+                    "rank" => 4,
+                    "name" => "강해린"
+                ],
+                "text" => "ddddddddddddddddddddddddddddd",
+                "oi" => 2323,
+            ],
+            [
+                "color" => "#6dcc4a",
+                "user" => [
+                    "rank" => 4,
+                    "name" => "팜하니"
+                ],
+                "text" => "ㄷㄷㄷㄷㄷㄷㄷㄷㄷㄷㄷㄷㄷㄷㄷㄷㄷㄷㄷㄷ",
+                "oi" => 2323,
+            ]
+    ];
 ?>
 
 <div id="reply">
@@ -58,6 +123,45 @@
         </div>
     </div>
     <div>
-        
+        <div class="reply_area">
+            <p class="reply_title">공감 의견 10선</p>
+            <div class="scroll_area">
+                <ul>
+                <?php foreach($data as $key => $val){?>
+                    <li data-type="<?php echo $val['answer_type']?>">
+                        <div class="user">
+                            <span class="rank" style="background:<?php echo $val['color'] ?>">
+                                <img src="/assets/dist/images/<?php echo $rank[$val['user']['rank'] - 1]?>.png" alt=""/>
+                            </span>
+                            <span class="name">
+                                <?php echo $val['user']['name']?>
+                            </span>
+                            <div class="oi">
+                                <span class="count"><?php echo number_format($val['oi'])?> oi</span>
+                            </div>
+                        </div>
+                        <div class="text">
+                            <p>
+                            <?php echo $val['text']?>
+                            </p>
+                        </div>
+                    </li>
+                <?php }?>
+                </ul>
+            </div>
+            <div class="bottom_buttons">
+            <button type="button" class="reply tell">
+                <img src="/assets/dist/images/reply.png" alt="답글"/>
+                <span class="speak">의견 말히기</span>
+            </button>
+            <div class="btns">
+                <button type="button" class="share_btn">
+                    <img src="/assets/dist/images/share.png" alt="공유하기"/>
+                </button>
+                <button type="button" class="favorite">
+                </button>
+            </div>
+        </div>
+        </div>
     </div>
 </div>

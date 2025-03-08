@@ -592,7 +592,7 @@ main #content .result .four_options ul li .count::after {
     font-size: 1.5rem;
     color: var(--main-color);
     font-weight: bold;
-    padding: 1rem 2rem;
+    padding: 1rem 2rem 0;
 }
 #reply .reply_area .scroll_area {
     position: relative;

@@ -124,10 +124,10 @@ $(document).ready(function () {
     });
 
     // 문제 선택
-    $('.select input').on('change', async function () {
+    $('.select input').on('change', function () {
         const index = $(this).index() / 2;
 
-        await saveFeedback({answer: index});
+        saveFeedback({ answer: index });
         return;
     });
 
@@ -166,9 +166,12 @@ $(document).ready(function () {
         const body_height = $('body').innerHeight();
         const reply_position = $('#reply .reply_area').position().top;
         const button_height = $('.bottom_buttons').innerHeight();
+        const title_height = $('.reply_title').length
+            ? $('.reply_title').innerHeight()
+            : 0;
 
         $('#reply .reply_area .scroll_area').height(
-            body_height - reply_position - button_height
+            body_height - reply_position - button_height - title_height
         );
     }
 

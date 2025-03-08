@@ -150,14 +150,11 @@
                 </ul>
             </div>
             <div class="bottom_buttons">
-            <button type="button" class="reply tell">
-                <img src="/assets/dist/images/reply.png" alt="답글"/>
-                <span class="speak">의견 말히기</span>
+            <button type="button" class="reply tell share_btn">
+                <img src="/assets/dist/images/share2.png" alt="답글"/>
+                <span class="speak">공유 하기</span>
             </button>
             <div class="btns">
-                <button type="button" class="share_btn">
-                    <img src="/assets/dist/images/share.png" alt="공유하기"/>
-                </button>
                 <button type="button" class="favorite">
                 </button>
             </div>

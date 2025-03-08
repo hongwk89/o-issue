@@ -132,12 +132,10 @@ $(document).ready(function () {
     });
 
     if (location.pathname.includes('result')) {
-        if (false) {
-            // 이지선다
-            // 숫자들 카운팅
+        if ($('.two_options').length) {
             two_result();
-        } else {
-            // 사지선다
+        }
+        if ($('.four_options').length) {
             four_result();
         }
 
@@ -168,12 +166,9 @@ $(document).ready(function () {
         const body_height = $('body').innerHeight();
         const reply_position = $('#reply .reply_area').position().top;
         const button_height = $('.bottom_buttons').innerHeight();
-        const title_height = $('.reply_title')
-            ? $('.reply_title').innerHeight()
-            : 0;
 
         $('#reply .reply_area .scroll_area').height(
-            body_height - reply_position - button_height - title_height
+            body_height - reply_position - button_height
         );
     }
 

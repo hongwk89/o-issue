@@ -124,10 +124,10 @@ $(document).ready(function () {
     });
 
     // 문제 선택
-    $('.select input').on('change', function () {
+    $('.select input').on('change', async function () {
         const index = $(this).index() / 2;
 
-        saveFeedback({ answer: index });
+        await saveFeedback({answer: index});
         return;
     });
 

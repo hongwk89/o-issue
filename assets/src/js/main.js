@@ -1,4 +1,5 @@
 import Chart from 'chart.js/auto';
+import { fetch } from '@src/js/common/fetcher';
 
 // main
 $(document).ready(function () {
@@ -124,11 +125,14 @@ $(document).ready(function () {
     });
 
     // 문제 선택
-    $('.select input').on('change', function () {
-        const index = $(this).index() / 2;
+    // 문제 선택
+    $('.select input').on('change', async function (e) {
+        const data = {
+            topicIdx: $('.topic_wrap').data('idx'),
+            choiceIdx: e.currentTarget.value,
+        };
 
-        saveFeedback({ answer: index });
-        return;
+        await saveFeedback(data);
     });
 
     if (location.pathname.includes('result')) {
@@ -332,15 +336,14 @@ function four_result() {
 }
 
 async function saveFeedback(data) {
-    await fetch('/feedbacks/', {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(data)
-    })
-        .then((res) => {
-            window.location.href = '/result';
+    const config = {
+        url: '/feedbacks',
+        method: 'post',
+        data,
+    };
+    return await fetch(config)
+        .then(() => {
+            window.location.href = `/topics/${data.topicIdx}/result`;
         })
         .catch((error) => {
             alert(error.response.data.message);

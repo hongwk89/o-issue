@@ -20,11 +20,11 @@
             </div>
             <div class="numbers">
                 <div>
-                    <span data-num="70">50</span>
+                    <span data-num="70"></span>
                     <span data-num="7000000">0</span>
                 </div>
                 <div>
-                    <span data-num="30">50</span>
+                    <span data-num="30"></span>
                     <span data-num="3000000">0</span>
                 </div>
             </div>

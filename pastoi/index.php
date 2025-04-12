@@ -32,12 +32,12 @@ $color = ['#39c449','#ffb700','#54c2ff','#ff5e8e'];
                         </div>
                         <div class="numbers">
                             <div>
-                                <span data-num="70">50</span>
-                                <span data-num="7000000">0</span>
+                                <span data-num="70"></span>
+                                <span data-num="7000000"></span>
                             </div>
                             <div>
-                                <span data-num="30">50</span>
-                                <span data-num="3000000">0</span>
+                                <span data-num="30"></span>
+                                <span data-num="3000000"></span>
                             </div>
                         </div>
                     </div>
@@ -80,9 +80,10 @@ $color = ['#39c449','#ffb700','#54c2ff','#ff5e8e'];
                     </button>
                 </div>
             </div>
+            <?php include $_SERVER['DOCUMENT_ROOT'].'/include/detail.php'?>
         </div>
     </main>
-    <?php include $_SERVER['DOCUMENT_ROOT'].'/include/detail.php'?>
+    <?php include $_SERVER['DOCUMENT_ROOT'].'/include/menu.php'?>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
     <script src='/assets/dist/js/main.js'></script>
 </body>

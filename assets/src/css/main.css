@@ -238,17 +238,41 @@ main #content .result .four_options ul li .count::before {
 main #content .result .four_options ul li .count::after {
     content: ')';
 }
+main #content .result .four_options .bar {
+    display: flex;
+    width: 100%;
+    border-radius: 10px;
+    height: 0.8rem;
+    overflow: hidden;
+}
+main #content .result .four_options .bar span {
+    display: block;
+    height: 100%;
+}
+main #content .result .four_options .answer {
+    margin-top: 1rem;
+    gap: 0.5rem;
+}
+main #content .result .four_options .answer li {
+    display: flex;
+    justify-content: space-between;
+    color: #fff;
+    font-size: 1.25rem;
+}
+main #content .result .four_options .answer li span:last-child {
+    font-weight: normal;
+}
 .bottom_buttons {
     display: flex;
     justify-content: space-between;
-    padding: 7% 5%;
+    padding: 2rem;
 }
 .bottom_buttons .reply {
     display: flex;
     align-items: center;
     gap: 1rem;
     background: var(--main-color);
-    padding: 5% 8%;
+    padding: 1.7rem 3rem;
     border-radius: 50px;
 }
 .bottom_buttons .reply.disabled {
@@ -570,7 +594,15 @@ main #content .result .four_options ul li .count::after {
 #reply .filter_area > div > ul > li.on {
     font-weight: bold;
 }
-#reply .filter_area.v2 {
+#reply .filter_area_wrap {
+    position: relative;
+    padding-top: 5.9rem;
+}
+#reply .filter_area_wrap .filter_area {
+    position: absolute;
+    top: 0;
+    left: 2rem;
+    z-index: 20;
     background: var(--main-color);
     color: #fff;
     align-items: center;
@@ -580,9 +612,80 @@ main #content .result .four_options ul li .count::after {
     border-radius: 4rem;
     padding: 1.5rem 3rem;
 }
-#reply .filter_area.v2 button {
+#reply .filter_area_wrap .filter_area button {
     color: #fff;
     border-color: #fff;
+}
+#reply .filter_area_wrap .filter_result {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    z-index: 15;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    overflow: hidden;
+    padding-top: 5.9rem;
+    background: var(--main-color);
+}
+#reply .filter_area_wrap.on .filter_result {
+    width: 100%;
+    padding: 5.9rem 0 9.5rem;
+    background: var(--main-color);
+    border-radius: 3rem 3rem 0 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+}
+#reply .filter_area_wrap .filter_result h5 {
+    color: #fff;
+    font-family: 'GmarketSans';
+    font-size: 2.5rem;
+    font-weight: bold;
+}
+#reply .filter_area_wrap .filter_result p:nth-of-type(1) {
+    color: #fff;
+    font-family: 'GmarketSans';
+    font-size: 2.5rem;
+    font-weight: light;
+}
+#reply .filter_area_wrap .filter_result p:nth-of-type(2) {
+    color: #fff;
+    font-size: 1.25rem;
+}
+#reply .filter_area_wrap.on .filter_result .result {
+    width: 100%;
+}
+#reply .filter_area_wrap.on .filter_result .result .two_options > p > span {
+    color: #fff;
+}
+#reply
+    .filter_area_wrap.on
+    .filter_result
+    .result
+    .two_options
+    > .numbers
+    span {
+    color: #fff;
+}
+#reply .filter_area_wrap.on + .reply_area.past .bottom_buttons .share_btn {
+    background: #fff url('/assets/dist/images/share.png');
+    background-size: 25px 27px;
+    background-repeat: no-repeat;
+    background-position: 3rem center;
+}
+#reply .filter_area_wrap.on + .reply_area.past .bottom_buttons .share_btn span {
+    color: var(--main-color);
+}
+#reply .filter_area_wrap.on + .reply_area.past .bottom_buttons .favorite {
+    background: url('/assets/dist/images/favorite2_off.png') 0 50% no-repeat;
+    background-size: 100%;
+}
+#reply .filter_area_wrap.on + .reply_area.past .bottom_buttons .favorite.on {
+    background: url('/assets/dist/images/favorite2_on.png') 0 50% no-repeat;
+    background-size: 100%;
 }
 #reply .reply_area {
     background: #fff;
@@ -592,12 +695,29 @@ main #content .result .four_options ul li .count::after {
     font-size: 1.5rem;
     color: var(--main-color);
     font-weight: bold;
-    padding: 1rem 2rem 0;
+    padding: 1rem 2rem;
 }
 #reply .reply_area .scroll_area {
     position: relative;
     overflow-y: auto;
     padding: 1rem 2rem 0;
+}
+#reply .reply_area.past .scroll_area {
+    padding-top: 0;
+}
+#reply .reply_area.past .bottom_buttons {
+    position: relative;
+    z-index: 20;
+}
+#reply .reply_area.past .bottom_buttons button {
+    transition: 0.3s;
+}
+#reply .reply_area.past .bottom_buttons button.share_btn {
+    padding-left: 6.5rem;
+    background: var(--main-color) url('/assets/dist/images/share2.png');
+    background-size: 25px 27px;
+    background-repeat: no-repeat;
+    background-position: 3rem center;
 }
 #reply .reply_area .scroll_area::after {
     content: '';

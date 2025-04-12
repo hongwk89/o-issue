@@ -169,7 +169,6 @@ $(document).ready(function () {
         const title_height = $('.reply_title').length
             ? $('.reply_title').innerHeight()
             : 0;
-
         $('#reply .reply_area .scroll_area').height(
             body_height - reply_position - button_height - title_height
         );
@@ -184,6 +183,7 @@ $(document).ready(function () {
     $('#reply .filter_area ul li').on('click', function () {
         const val = $(this).text();
 
+        $(this).parent().prev().removeClass('on');
         $(this).parent().prev().text(val);
         $(this).parent().hide();
     });
@@ -217,6 +217,7 @@ $(document).ready(function () {
         $(this).siblings('.oi').show();
     });
 
+    // 지난오이
     if ($('.past_result').length) {
         if ($('.two_options').length) {
             two_result();
@@ -224,6 +225,28 @@ $(document).ready(function () {
         if ($('.four_options').length) {
             four_result();
         }
+    }
+
+    if ($('#reply .filter_area_wrap').length) {
+        // 필터 바꾸면 결과값 나옴
+        $('.filter_area ul li').on('click', function () {
+            const sex = $('.sex button').text();
+            const age = $('.age button').text();
+
+            if (sex.includes('전 성별') && age.includes('전 연령')) {
+                $('.filter_area_wrap').removeClass('on');
+                $('.filter_area_wrap .filter_result').innerHeight(0);
+            } else {
+                $('.filter_area_wrap').addClass('on');
+                // 지난 오이 필터 결과 높이 계산
+                const reply_height = $('#reply').height();
+                const result_height = $('.result_area').outerHeight(true);
+
+                $('.filter_area_wrap.on .filter_result').innerHeight(
+                    reply_height - result_height + 1
+                );
+            }
+        });
     }
 });
 

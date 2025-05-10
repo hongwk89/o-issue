@@ -585,6 +585,7 @@ main #content .result .four_options .answer li span:last-child {
     padding: 0.5rem 1rem 1rem;
     border-radius: 0 0 1rem 1rem;
     box-sizing: border-box;
+    box-shadow: 0 5px 10px 0 rgba(0, 0, 0, 0.5);
 }
 #reply .filter_area > div > ul > li {
     color: #fff;

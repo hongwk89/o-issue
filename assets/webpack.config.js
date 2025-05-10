@@ -8,19 +8,22 @@ const FileManagerPlugin = require('filemanager-webpack-plugin');
 
 const opts = {
     rootDir: process.cwd(),
-    devBuild: process.env.NODE_ENV !== 'production',
+    devBuild: process.env.NODE_ENV !== 'production'
 };
 
 module.exports = {
     entry: {
         'js/app': './src/js/app.js',
-        'js/main': './src/js/main.js',
+        'js/main': './src/js/main.js'
     },
     mode: process.env.NODE_ENV === 'production' ? 'production' : 'development',
-    devtool: process.env.NODE_ENV === 'production' ? 'source-map' : 'inline-source-map',
+    devtool:
+        process.env.NODE_ENV === 'production'
+            ? 'source-map'
+            : 'inline-source-map',
     output: {
         path: Path.join(opts.rootDir, 'dist'),
-        filename: '[name].js?v=[chunkhash]',
+        filename: '[name].js?v=[chunkhash]'
     },
     performance: { hints: false },
     optimization: {
@@ -28,12 +31,12 @@ module.exports = {
             new TerserPlugin({
                 parallel: true,
                 terserOptions: {
-                    ecma: 5,
-                },
+                    ecma: 5
+                }
             }),
-            new CssMinimizerPlugin({}),
+            new CssMinimizerPlugin({})
         ],
-        runtimeChunk: false,
+        runtimeChunk: false
     },
     plugins: [
         // Extract css files to seperate bundle
@@ -46,8 +49,8 @@ module.exports = {
             patterns: [
                 { from: 'src/fonts', to: 'fonts' },
                 { from: 'src/images', to: 'images' },
-                { from: 'src/css', to: 'css' },
-            ],
+                { from: 'src/css', to: 'css' }
+            ]
         }),
         // Copy dist folder to static
         ...(process.env.NODE_ENV === 'production'
@@ -55,12 +58,14 @@ module.exports = {
                   new FileManagerPlugin({
                       events: {
                           onEnd: {
-                              copy: [{ source: './dist/', destination: './static' }],
-                          },
-                      },
-                  }),
+                              copy: [
+                                  { source: './dist/', destination: './static' }
+                              ]
+                          }
+                      }
+                  })
               ]
-            : []),
+            : [])
     ],
     module: {
         rules: [
@@ -71,45 +76,51 @@ module.exports = {
                 use: {
                     loader: 'babel-loader',
                     options: {
-                        cacheDirectory: true,
-                    },
-                },
+                        cacheDirectory: true
+                    }
+                }
             },
             // Css-loader & sass-loader
             {
                 test: /\.(sa|sc|c)ss$/,
-                use: [MiniCssExtractPlugin.loader, 'css-loader', 'postcss-loader', 'sass-loader'],
+                use: [
+                    MiniCssExtractPlugin.loader,
+                    'css-loader',
+                    'postcss-loader',
+                    'sass-loader'
+                ]
             },
             // Load fonts
             {
                 test: /\.(woff(2)?|ttf|eot|svg)(\?v=\d+\.\d+\.\d+)?$/,
                 type: 'asset/resource',
                 generator: {
-                    filename: 'fonts/[name][ext]',
-                },
+                    filename: 'fonts/[name][ext]'
+                }
             },
             // Load images
             {
                 test: /\.(png|jpg|jpeg|gif)(\?v=\d+\.\d+\.\d+)?$/,
                 type: 'asset/resource',
                 generator: {
-                    filename: 'img/[name][ext]',
-                },
-            },
-        ],
+                    filename: 'img/[name][ext]'
+                }
+            }
+        ]
     },
     resolve: {
         extensions: ['.js', '.scss'],
         modules: ['node_modules'],
         alias: {
             request$: 'xhr',
-        },
+            '@src': Path.resolve(__dirname, 'src')
+        }
     },
     devServer: {
         static: {
-            directory: Path.join(__dirname, 'static'),
+            directory: Path.join(__dirname, 'static')
         },
         port: 8080,
-        open: true,
-    },
+        open: true
+    }
 };

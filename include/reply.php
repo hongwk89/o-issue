@@ -9,85 +9,21 @@
         '2',
         '1'
     ];
-    $data = ["color" => ['#6dcc4a','#ffe500','#00D656','#54c2ff'],
-        "data" => [
-            [
-                "answer_type" => 0,
-                "color" => "#3535ff",
-                "user" => [
-                    "rank" => 1,
-                    "name" => "카리나"
-                ],
-                "text" => "aaaaaaaa",
-                "oi" => 2323,
-                "like" => 0
-            ],
-            [
-                "answer_type" => 1,
-                "color" => "#ffe500",
-                "user" => [
-                    "rank" => 1,
-                    "name" => "윈터"
-                ],
-                "text" => "ㅠㅠㅠㅠㅠㅠㅠㅠㅠㅠㅠㅠㅠㅠ",
-                "oi" => 2323,
-                "like" => 1
-            ],
-            [
-                "answer_type" => 2,
-                "color" => "#00D656",
-                "user" => [
-                    "rank" => 2,
-                    "name" => "장원영"
-                ],
-                "text" => "bbbbbbbbbbbb",
-                "oi" => 2323,
-                "like" => 0
-            ],
-            [
-                "answer_type" => 3,
-                "color" => "#54c2ff",
-                "user" => [
-                    "rank" => 3,
-                    "name" => "안유진"
-                ],
-                "text" => "ccccccccccccccccccccccc",
-                "oi" => 2323,
-                "like" => 1
-            ],
-            [
-                "answer_type" => 1,
-                "color" => "#ff5e8e",
-                "user" => [
-                    "rank" => 4,
-                    "name" => "강해린"
-                ],
-                "text" => "ddddddddddddddddddddddddddddd",
-                "oi" => 2323,
-                "like" => 0
-            ],
-            [
-                "answer_type" => 2,
-                "color" => "#6dcc4a",
-                "user" => [
-                    "rank" => 4,
-                    "name" => "팜하니"
-                ],
-                "text" => "ㄷㄷㄷㄷㄷㄷㄷㄷㄷㄷㄷㄷㄷㄷㄷㄷㄷㄷㄷㄷ",
-                "oi" => 2323,
-                "like" => 1
-            ]
-        ]
-    ];
     $user = [
         "answer_type" => 2,
         "color" => "#6dcc4a",
         "rank" => 4,
         "name" => "홍원기"
-    ]
+    ];
+    $data = ["color" => ['#6dcc4a','#ffe500','#00D656','#54c2ff']];
 ?>
 
+
+
 <div id="reply">
+    <div class="back">
+        <button></button>
+    </div>
     <div class="result_area">
         <h5>오늘의 이슈는<br/>대박칠 수 있을까?</h5>
         <?php if($type == 'two'){ ?>
@@ -160,8 +96,8 @@
     </div>
     <div class="reply_area">
         <div class="scroll_area">
-            <ul>
-            <?php foreach($data['data'] as $key => $val){?>
+            <ul id="commentList" data-topic-idx='1' data-answer='3'>
+            <!-- <?php foreach($data['data'] as $key => $val){?>
                 <li data-type="<?php echo $val['answer_type']?>">
                     <div class="user">
                         <span class="rank" style="background:<?php echo $val['color'] ?>">
@@ -181,7 +117,7 @@
                         </div>
                     </div>
                 </li>
-            <?php }?>
+            <?php }?> -->
             </ul>
         </div>
         <div class="bottom_buttons">

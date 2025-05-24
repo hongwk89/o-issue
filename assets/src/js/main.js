@@ -1,5 +1,7 @@
 import Chart from 'chart.js/auto';
 import { fetch } from '@src/js/common/fetcher';
+import { saveComment } from '@src/js/topics/comments';
+import { getComments } from './topics/comments';
 
 // main
 $(document).ready(function () {
@@ -35,20 +37,20 @@ $(document).ready(function () {
                 {
                     left: 0
                 },
-                300,
-                function () {
-                    $('.main nav').addClass('on');
-                }
+                300
             );
+            $('main nav').addClass('on');
         } else {
             $('body').css('overflow', 'auto');
             $('#menu_content').animate(
                 {
                     left: '-100%'
                 },
-                300
+                300,
+                function () {
+                    $('main nav').removeClass('on');
+                }
             );
-            $('.main nav').removeClass('on');
         }
     });
 
@@ -129,7 +131,7 @@ $(document).ready(function () {
     $('.select input').on('change', async function (e) {
         const data = {
             topicIdx: $('.topic_wrap').data('idx'),
-            choiceIdx: e.currentTarget.value,
+            choiceIdx: e.currentTarget.value
         };
 
         await saveFeedback(data);
@@ -142,18 +144,18 @@ $(document).ready(function () {
         if ($('.four_options').length) {
             four_result();
         }
-
-        const index = 1; // 내가 선택한 번호
-        $('#reply .reply_area ul li').each(function (idx, el) {
-            if ($(el).data('type') == index) {
-                $(el).addClass('right');
-            }
-        });
     }
 
     // 댓글창 슬라이드
     $('main .bottom_buttons .reply:not(.tell)').on('click', function () {
         $('#reply').addClass('on');
+        $('body').css('overflow', 'hidden');
+    });
+
+    // 댓글창 닫기
+    $('#reply .back button').on('click', function () {
+        $('#reply').removeClass('on');
+        $('body').css('overflow', 'auto');
     });
 
     // 댓글
@@ -209,6 +211,13 @@ $(document).ready(function () {
 
         $('#reply_form input').focus();
     });
+
+    // 댓글 가져오기
+    if ($('#commentList').length) {
+        const filter = { topicIdx: $('#commentList').data('topic-idx') };
+
+        getComments(filter);
+    }
 
     // 댓글 추가
     $(document).on('submit', '#reply_form', function (e) {
@@ -362,7 +371,7 @@ async function saveFeedback(data) {
     const config = {
         url: '/feedbacks',
         method: 'post',
-        data,
+        data
     };
     return await fetch(config)
         .then(() => {

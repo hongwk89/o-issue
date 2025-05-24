@@ -1,4 +1,7 @@
 main {
+    width: 100%;
+    max-width: var(--max-width);
+    margin: 0 auto;
     height: 100vh;
     display: flex;
     flex-direction: column;
@@ -9,11 +12,6 @@ main nav {
     display: flex;
     justify-content: space-between;
     padding: 2.5rem 2rem;
-}
-main nav.on {
-    position: fixed;
-    top: 0;
-    width: 100%;
 }
 main nav > div {
     display: flex;
@@ -77,8 +75,6 @@ main #content {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    overflow-y: auto;
-    height: 100%;
 }
 main #content .title {
     margin-bottom: 1rem;
@@ -309,11 +305,21 @@ main #content .result .four_options .answer li span:last-child {
     background-size: 100%;
 }
 
-#menu_content {
+.menu_content_wrap {
     position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: var(--max-width);
+    height: 100%;
+    overflow: hidden;
+}
+#menu_content {
+    position: absolute;
     top: 0;
     left: -100%;
     width: 100%;
+    max-width: var(--max-width);
     height: 100vh;
     background: #fff;
     z-index: 90;
@@ -504,17 +510,47 @@ main #content .result .four_options .answer li span:last-child {
 #reply {
     position: fixed;
     top: 100%;
-    left: 0;
+    left: 50%;
+    transform: translateX(-50%);
     width: 100%;
-    padding: 8rem 0 0;
+    max-width: var(--max-width);
+    padding: 4rem 0 0;
     background: #f3fff3;
     transition: top 0.3s;
 }
 #reply.on {
     top: 0;
 }
+#reply .back {
+    padding: 0 2rem;
+}
+#reply .back button {
+    position: relative;
+    width: 2rem;
+    height: 2rem;
+}
+#reply .back button::before,
+#reply .back button::after {
+    content: '';
+    display: block;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 1.5rem;
+    height: 2px;
+    background: var(--main-color);
+}
+#reply .back button::before {
+    transform-origin: left;
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+#reply .back button::after {
+    transform-origin: left;
+    transform: translate(-50%, -50%) rotate(-45deg);
+}
 #reply .result_area {
-    margin-bottom: 2rem;
+    margin: 2rem 0;
     padding: 0 2rem;
 }
 #reply .result_area h5 {
@@ -577,7 +613,7 @@ main #content .result .four_options .answer li span:last-child {
 #reply .filter_area > div > ul {
     display: none;
     position: absolute;
-    z-index: 10;
+    z-index: 20;
     top: 100%;
     left: 0;
     width: 100%;

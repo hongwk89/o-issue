@@ -1,31 +1,32 @@
-@import "reset.css";
-@import "footer.css";
+@import 'reset.css';
+@import 'footer.css';
 
 @font-face {
-  font-family: "GmarketSans";
-  src: url("../fonts/GmarketSansBold.woff");
-  font-weight: bold;
+    font-family: 'GmarketSans';
+    src: url('../fonts/GmarketSansBold.woff');
+    font-weight: bold;
 }
 @font-face {
-  font-family: "GmarketSans";
-  src: url("../fonts/GmarketSansMedium.woff");
-  font-weight: normal;
+    font-family: 'GmarketSans';
+    src: url('../fonts/GmarketSansMedium.woff');
+    font-weight: normal;
 }
 @font-face {
-  font-family: "GmarketSans";
-  src: url("../fonts/GmarketSansLight.woff");
-  font-weight: light;
+    font-family: 'GmarketSans';
+    src: url('../fonts/GmarketSansLight.woff');
+    font-weight: light;
 }
 :root {
-  --main-color: #00d656;
+    --main-color: #00d656;
+    --max-width: 500px;
 }
 html {
-  font-size: 10px;
-  font-family: "Pretendard Variable", Pretendard;
+    font-size: 10px;
+    font-family: 'Pretendard Variable', Pretendard;
 }
 button {
-  font-family: "Pretendard Variable", Pretendard;
+    font-family: 'Pretendard Variable', Pretendard;
 }
 body {
-  background: #f3fff3;
+    background: #f3fff3;
 }

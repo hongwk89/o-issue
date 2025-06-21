@@ -1,7 +1,7 @@
 import Chart from 'chart.js/auto';
 import { fetch } from '@src/js/common/fetcher';
 import { saveComment } from '@src/js/topics/comments';
-import { getComments } from './topics/comments';
+import { getComments, setupComments } from './topics/comments';
 
 // main
 $(document).ready(function () {
@@ -33,6 +33,7 @@ $(document).ready(function () {
         $(this).toggleClass('active');
         if ($(this).hasClass('active')) {
             $('body').css('overflow', 'hidden');
+            $('.menu_content_wrap').css('z-index', 10);
             $('#menu_content').animate(
                 {
                     left: 0
@@ -49,6 +50,7 @@ $(document).ready(function () {
                 300,
                 function () {
                     $('main nav').removeClass('on');
+                    $('.menu_content_wrap').css('z-index', -10);
                 }
             );
         }
@@ -127,7 +129,6 @@ $(document).ready(function () {
     });
 
     // 문제 선택
-    // 문제 선택
     $('.select input').on('change', async function (e) {
         const data = {
             topicIdx: $('.topic_wrap').data('idx'),
@@ -150,6 +151,9 @@ $(document).ready(function () {
     $('main .bottom_buttons .reply:not(.tell)').on('click', function () {
         $('#reply').addClass('on');
         $('body').css('overflow', 'hidden');
+
+        // 무한 스크롤 초기화 및 댓글 로드
+        setupComments();
     });
 
     // 댓글창 닫기

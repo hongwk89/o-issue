@@ -36,6 +36,7 @@ main nav > div > span#basket_text {
 main nav > div .menu {
     position: relative;
     width: 2em;
+    cursor: pointer;
     height: 1.8rem;
 }
 main nav > div .menu > span {
@@ -95,6 +96,9 @@ main #content .title img {
     display: block;
     width: 90%;
     margin: 1rem auto 0;
+}
+main #content .select label {
+    cursor: pointer;
 }
 main #content .select input {
     display: none;
@@ -262,6 +266,8 @@ main #content .result .four_options .answer li span:last-child {
     display: flex;
     justify-content: space-between;
     padding: 2rem;
+    position: relative;
+    z-index: 100;
 }
 .bottom_buttons .reply {
     display: flex;
@@ -310,9 +316,11 @@ main #content .result .four_options .answer li span:last-child {
     top: 0;
     left: 50%;
     transform: translateX(-50%);
-    width: var(--max-width);
+    width: 100%;
+    max-width: var(--max-width);
     height: 100%;
     overflow: hidden;
+    z-index: -10;
 }
 #menu_content {
     position: absolute;
@@ -421,6 +429,7 @@ main #content .result .four_options .answer li span:last-child {
     display: block;
     transition: 0.3s;
     color: #bedbbe;
+    cursor: pointer;
 }
 #menu_content
     .past_oi
@@ -517,6 +526,7 @@ main #content .result .four_options .answer li span:last-child {
     padding: 4rem 0 0;
     background: #f3fff3;
     transition: top 0.3s;
+    z-index: 150;
 }
 #reply.on {
     top: 0;
@@ -627,6 +637,7 @@ main #content .result .four_options .answer li span:last-child {
     color: #fff;
     font-size: 1.75rem;
     padding: 0.3rem 0;
+    cursor: pointer;
 }
 #reply .filter_area > div > ul > li.on {
     font-weight: bold;

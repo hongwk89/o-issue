@@ -216,13 +216,6 @@ $(document).ready(function () {
         $('#reply_form input').focus();
     });
 
-    // 댓글 가져오기
-    if ($('#commentList').length) {
-        const filter = { topicIdx: $('#commentList').data('topic-idx') };
-
-        getComments(filter);
-    }
-
     // 댓글 추가
     $(document).on('submit', '#reply_form', function (e) {
         e.preventDefault();

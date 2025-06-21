@@ -185,10 +185,23 @@ $(document).ready(function () {
     }
 
     // like, favorite 버튼
-    $('.like, .favorite').on('click', function () {
+    $('.like').on('click', async function () {
         $(this).toggleClass('on');
     });
 
+    $('.favorite').on('click', async function () {
+        const $this = $(this);
+        const data = {
+            topicIdx: $this.data('topic-idx'),
+        };
+        const result = await toggleFavorite(data);
+
+        if (result.status === 'inserted') {
+            $this.addClass('on');
+        } else {
+            $this.removeClass('on');
+        }
+    });
     // 댓글 필터
     $('#reply .filter_area ul li').on('click', function () {
         const val = $(this).text();

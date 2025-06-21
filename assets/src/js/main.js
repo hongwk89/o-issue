@@ -192,7 +192,7 @@ $(document).ready(function () {
     $('.favorite').on('click', async function () {
         const $this = $(this);
         const data = {
-            topicIdx: $this.data('topic-idx'),
+            topicIdx: $this.data('topic-idx')
         };
         const result = await toggleFavorite(data);
 
@@ -215,16 +215,11 @@ $(document).ready(function () {
     $('main .bottom_buttons .reply.tell').on('click', function () {
         $('.bottom_buttons .reply').addClass('disabled');
 
-        $('.reply_area .scroll_area').animate(
-            {
-                scrollTop: $('.reply_area .scroll_area')[0].scrollHeight
-            },
-            500
-        );
+        $('.reply_area .scroll_area').animate(0, 500);
 
         const template = $('template').html();
 
-        $('.scroll_area ul').append(template);
+        $('.scroll_area ul').prepend(template);
 
         $('#reply_form input').focus();
     });
@@ -381,7 +376,7 @@ async function saveFeedback(data) {
     const config = {
         url: '/feedbacks',
         method: 'post',
-        data,
+        data
     };
     const resultUrl = `/topics/${data.topicIdx}/result`;
 

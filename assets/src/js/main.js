@@ -185,10 +185,23 @@ $(document).ready(function () {
     }
 
     // like, favorite 버튼
-    $('.like, .favorite').on('click', function () {
+    $('.like').on('click', async function () {
         $(this).toggleClass('on');
     });
 
+    $('.favorite').on('click', async function () {
+        const $this = $(this);
+        const data = {
+            topicIdx: $this.data('topic-idx'),
+        };
+        const result = await toggleFavorite(data);
+
+        if (result.status === 'inserted') {
+            $this.addClass('on');
+        } else {
+            $this.removeClass('on');
+        }
+    });
     // 댓글 필터
     $('#reply .filter_area ul li').on('click', function () {
         const val = $(this).text();
@@ -368,14 +381,19 @@ async function saveFeedback(data) {
     const config = {
         url: '/feedbacks',
         method: 'post',
-        data
+        data,
     };
+    const resultUrl = `/topics/${data.topicIdx}/result`;
+
     return await fetch(config)
         .then(() => {
-            window.location.href = `/topics/${data.topicIdx}/result`;
+            window.location.href = resultUrl;
         })
         .catch((error) => {
             alert(error.response.data.message);
+            if (error.response.data.errorCode === 'ALREADY_PARTICIPATED') {
+                location.href = resultUrl;
+            }
             throw new Error(error.response.data.message);
         });
 }

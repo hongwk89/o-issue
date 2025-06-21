@@ -388,14 +388,19 @@ async function saveFeedback(data) {
     const config = {
         url: '/feedbacks',
         method: 'post',
-        data
+        data,
     };
+    const resultUrl = `/topics/${data.topicIdx}/result`;
+
     return await fetch(config)
         .then(() => {
-            window.location.href = `/topics/${data.topicIdx}/result`;
+            window.location.href = resultUrl;
         })
         .catch((error) => {
             alert(error.response.data.message);
+            if (error.response.data.errorCode === 'ALREADY_PARTICIPATED') {
+                location.href = resultUrl;
+            }
             throw new Error(error.response.data.message);
         });
 }

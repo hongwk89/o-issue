@@ -523,7 +523,7 @@ main #content .result .four_options .answer li span:last-child {
     transform: translateX(-50%);
     width: 100%;
     max-width: var(--max-width);
-    padding: 4rem 0 0;
+    padding: 2rem 0 0;
     background: #f3fff3;
     transition: top 0.3s;
     z-index: 150;
